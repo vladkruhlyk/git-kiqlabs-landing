@@ -1,16 +1,30 @@
+import type { B2BLang } from "./i18n";
+
 /**
  * Единые данные ветки /b2b. Цифры в текстах берутся только отсюда, чтобы на
  * лендинге, в квизе и гайде они не расходились.
  */
 
-export const FACTS = {
+const FACTS_RU = {
   discount: "до −35%",
   shipping: "14–28 дней",
   priceIn: "1 рабочий день",
   brands: "29+",
   countries: "9 стран",
   minOrder: "$5 000",
-} as const;
+};
+
+export const FACTS: Record<B2BLang, typeof FACTS_RU> = {
+  ru: FACTS_RU,
+  en: {
+    discount: "up to −35%",
+    shipping: "14–28 days",
+    priceIn: "1 business day",
+    brands: "29+",
+    countries: "9 countries",
+    minOrder: "$5,000",
+  },
+};
 
 export const PHONE = "+1 (312) 681-7103";
 export const PHONE_HREF = "tel:+13126817103";
@@ -88,12 +102,48 @@ export const QUIZ_ROLES = [
   QUIZ_RETAIL,
 ] as const;
 
-/** Категории с формами для заголовка «маржу по [категориям]». */
+/**
+ * Категории с формами для заголовка «маржу по [категориям]». label уходит в
+ * заявку; en — подпись на английской версии, enShort — для перечисления.
+ */
 export const QUIZ_CATEGORIES = [
-  { label: "Спортивное питание", dative: "спортивному питанию", short: "спортпиту" },
-  { label: "Витамины и минералы", dative: "витаминам и минералам", short: "витаминам" },
-  { label: "Клинические БАДы", dative: "клиническим БАДам", short: "клиническим БАДам" },
+  {
+    label: "Спортивное питание", dative: "спортивному питанию", short: "спортпиту",
+    en: "Sports nutrition", enShort: "sports nutrition",
+  },
+  {
+    label: "Витамины и минералы", dative: "витаминам и минералам", short: "витаминам",
+    en: "Vitamins and minerals", enShort: "vitamins",
+  },
+  {
+    label: "Клинические БАДы", dative: "клиническим БАДам", short: "клиническим БАДам",
+    en: "Clinical supplements", enShort: "clinical supplements",
+  },
 ] as const;
 
 /** Для вывода: неразрывный пробел внутри сумм («$5 000» не рвётся на две строки). */
 export const keepAmounts = (s: string) => s.replace(/(\d) (\d{3})/g, "$1\u00A0$2");
+
+/**
+ * Ответы форм уходят в заявку по-русски (см. lib/b2b/i18n.ts), а на
+ * английской версии показываются этими подписями.
+ */
+const EN_LABELS: Record<string, string> = {
+  [VOLUMES[0]]: "Under $5,000",
+  [VOLUMES[1]]: "$5,000–20,000",
+  [VOLUMES[2]]: "$20,000–50,000",
+  [VOLUMES[3]]: "$50,000+",
+  [BUSINESS_TYPES[0]]: "Distributor",
+  [BUSINESS_TYPES[1]]: "Pharmacy chain",
+  [BUSINESS_TYPES[2]]: "Online store or marketplace",
+  [BUSINESS_TYPES[3]]: "Other B2B",
+  [PLANNING_LAUNCH]: "Planning to launch",
+  [QUIZ_ROLES[2]]: "Online store or marketplace seller",
+  [QUIZ_RETAIL]: "Buying for myself",
+};
+
+/** Подпись ответа на языке страницы; в заявку уходит сам value. */
+export function optionLabel(value: string, lang: B2BLang): string {
+  if (lang === "ru") return keepAmounts(value);
+  return EN_LABELS[value] ?? value;
+}

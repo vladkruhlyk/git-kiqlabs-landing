@@ -4,6 +4,8 @@
  * до которых осталось не меньше 2 часов. Без библиотек — через Intl.
  */
 
+import type { B2BLang } from "./i18n";
+
 const DAY_START = 10 * 60;
 const DAY_END = 18 * 60;
 const STEP = 30;
@@ -56,10 +58,25 @@ export function utcLabel(tz: string, at = new Date()): string {
   return `UTC${sign}${Math.floor(abs / 60)}${abs % 60 ? `:${pad(abs % 60)}` : ""}`;
 }
 
-const dayFmt = new Intl.DateTimeFormat("ru-RU", { timeZone: "UTC", day: "numeric", month: "short" });
-const weekdayFmt = new Intl.DateTimeFormat("ru-RU", { timeZone: "UTC", weekday: "short" });
+const LOCALES: Record<B2BLang, string> = { ru: "ru-RU", en: "en-US" };
 
-export function buildSlotDays(tz: string, now = new Date(), count = 15): SlotDay[] {
+/** День недели и дата по ключу дня: «ср» + «15 окт.» или «Wed» + «Oct 15». */
+export function dayLabels(dayKey: string, lang: B2BLang): { weekday: string; label: string } {
+  const [y, m, d] = dayKey.split("-").map(Number);
+  const date = new Date(Date.UTC(y, m - 1, d));
+  const locale = LOCALES[lang];
+  return {
+    weekday: new Intl.DateTimeFormat(locale, { timeZone: "UTC", weekday: "short" }).format(date),
+    label: new Intl.DateTimeFormat(locale, { timeZone: "UTC", day: "numeric", month: "short" }).format(date),
+  };
+}
+
+export function buildSlotDays(
+  tz: string,
+  now = new Date(),
+  count = 15,
+  lang: B2BLang = "ru",
+): SlotDay[] {
   const today = partsIn(now, tz);
   const nowMinutes = today.h * 60 + today.min;
   const days: SlotDay[] = [];
@@ -89,12 +106,7 @@ export function buildSlotDays(tz: string, now = new Date(), count = 15): SlotDay
     // Сегодня с 1–2 последними слотами день не показываем: одинокая кнопка выглядит как сбой.
     if (slots.length < (i === 0 ? 3 : 1)) continue;
 
-    days.push({
-      key: dayKey,
-      weekday: weekdayFmt.format(date),
-      label: dayFmt.format(date),
-      slots,
-    });
+    days.push({ key: dayKey, ...dayLabels(dayKey, lang), slots });
   }
   return days;
 }

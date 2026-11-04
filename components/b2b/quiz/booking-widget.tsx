@@ -4,18 +4,39 @@ import { useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Clock, Globe, User } from "lucide-react";
 import { Card } from "@/components/b2b/ui/card";
 import { cn } from "@/lib/utils";
+import type { B2BLang } from "@/lib/b2b/i18n";
 import { buildSlotDays, utcLabel, type Slot, type SlotDay } from "@/lib/b2b/slots";
 
 export type PickedSlot = { day: SlotDay; slot: Slot };
 
-const WEEKDAYS = ["пн", "вт", "ср", "чт", "пт", "сб", "вс"];
-const monthFmt = new Intl.DateTimeFormat("ru-RU", { timeZone: "UTC", month: "long" });
-const fullDateFmt = new Intl.DateTimeFormat("ru-RU", {
-  timeZone: "UTC",
-  weekday: "long",
-  day: "numeric",
-  month: "long",
-});
+const TEXT = {
+  ru: {
+    locale: "ru-RU",
+    weekdays: ["пн", "вт", "ср", "чт", "пт", "сб", "вс"],
+    manager: "Менеджер KIQ Labs",
+    region: (r: string) => `Регион: ${r}`,
+    anyRegion: "По вашему региону",
+    duration: "15 минут",
+    time: "Время",
+    pickDay: "Выберите день",
+    prevMonth: "Предыдущий месяц",
+    nextMonth: "Следующий месяц",
+    day: "День",
+  },
+  en: {
+    locale: "en-US",
+    weekdays: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
+    manager: "KIQ Labs manager",
+    region: (r: string) => `Region: ${r}`,
+    anyRegion: "For your region",
+    duration: "15 minutes",
+    time: "Time",
+    pickDay: "Pick a day",
+    prevMonth: "Previous month",
+    nextMonth: "Next month",
+    day: "Day",
+  },
+} satisfies Record<B2BLang, unknown>;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const monthKey = (dayKey: string) => dayKey.slice(0, 7);
@@ -25,12 +46,14 @@ const monthKey = (dayKey: string) => dayKey.slice(0, 7);
  * Signal Blue, выбранный — заливка), слоты-пилюли. Время — в поясе страны клиента.
  */
 export function BookingWidget({
+  lang,
   tz,
   regionLabel,
   value,
   onChange,
   invalid,
 }: {
+  lang: B2BLang;
   tz: string;
   /** Страна клиента; без неё — «По вашему региону». */
   regionLabel?: string;
@@ -38,7 +61,22 @@ export function BookingWidget({
   onChange: (v: PickedSlot | null) => void;
   invalid?: boolean;
 }) {
-  const days = useMemo(() => buildSlotDays(tz), [tz]);
+  const t = TEXT[lang];
+  const days = useMemo(() => buildSlotDays(tz, new Date(), 15, lang), [tz, lang]);
+  const monthFmt = useMemo(
+    () => new Intl.DateTimeFormat(t.locale, { timeZone: "UTC", month: "long" }),
+    [t.locale],
+  );
+  const fullDateFmt = useMemo(
+    () =>
+      new Intl.DateTimeFormat(t.locale, {
+        timeZone: "UTC",
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+      }),
+    [t.locale],
+  );
   const byKey = useMemo(() => new Map(days.map((d) => [d.key, d])), [days]);
   // Месяцы, в которые попадают доступные дни (обычно один-два).
   const months = useMemo(() => [...new Set(days.map((d) => monthKey(d.key)))], [days]);
@@ -82,30 +120,30 @@ export function BookingWidget({
           <User aria-hidden className="size-6" strokeWidth={1.75} />
         </span>
         <div className="mt-3 text-[14px] font-medium leading-[1.4] text-[var(--color-slate-gray)]">
-          Менеджер KIQ Labs
+          {t.manager}
         </div>
         <div className="text-[18px] font-semibold leading-[1.4]">
-          {regionLabel ? `Регион: ${regionLabel}` : "По вашему региону"}
+          {regionLabel ? t.region(regionLabel) : t.anyRegion}
         </div>
         <ul className="mt-3 space-y-1.5 text-[14px] leading-[1.4] text-[var(--color-slate-gray)]">
           <li className="flex items-center gap-2">
             <Clock aria-hidden className="size-4 shrink-0" strokeWidth={2} />
-            15 минут
+            {t.duration}
           </li>
           <li className="flex items-center gap-2">
             <Globe aria-hidden className="size-4 shrink-0" strokeWidth={2} />
-            Время: {offset}
+            {t.time}: {offset}
           </li>
         </ul>
       </div>
 
       <div className="p-5">
         {/* Календарь */}
-        <div className="text-[14px] font-medium leading-[1.4]">Выберите день</div>
+        <div className="text-[14px] font-medium leading-[1.4]">{t.pickDay}</div>
         <div className="mt-3 flex items-center justify-between">
           <button
             type="button"
-            aria-label="Предыдущий месяц"
+            aria-label={t.prevMonth}
             disabled={mi === 0}
             onClick={() => setMonth(months[mi - 1])}
             className="grid size-9 place-items-center rounded-full text-[var(--color-signal-blue)] transition-colors hover:bg-[var(--color-badge-fill)] disabled:pointer-events-none disabled:text-[var(--color-mist-gray)]"
@@ -117,7 +155,7 @@ export function BookingWidget({
           </div>
           <button
             type="button"
-            aria-label="Следующий месяц"
+            aria-label={t.nextMonth}
             disabled={mi >= months.length - 1}
             onClick={() => setMonth(months[mi + 1])}
             className="grid size-9 place-items-center rounded-full text-[var(--color-signal-blue)] transition-colors hover:bg-[var(--color-badge-fill)] disabled:pointer-events-none disabled:text-[var(--color-mist-gray)]"
@@ -127,13 +165,13 @@ export function BookingWidget({
         </div>
 
         <div className="mt-2 grid grid-cols-7 text-center text-[12px] font-medium uppercase leading-[1.5] text-[var(--color-slate-gray)]">
-          {WEEKDAYS.map((w) => (
+          {t.weekdays.map((w) => (
             <div key={w} className="py-1">
               {w}
             </div>
           ))}
         </div>
-        <div role="group" aria-label="День" className="grid grid-cols-7 gap-y-1">
+        <div role="group" aria-label={t.day} className="grid grid-cols-7 gap-y-1">
           {cells.map((d, i) => {
             if (d === null) return <div key={`e${i}`} />;
             const key = `${y}-${pad(m)}-${pad(d)}`;
@@ -170,9 +208,9 @@ export function BookingWidget({
         {day && (
           <>
             <div className="mt-5 text-[14px] font-medium leading-[1.4]">
-              Время · {day.weekday}, {day.label}
+              {t.time} · {day.weekday}, {day.label}
             </div>
-            <div role="group" aria-label="Время" className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
+            <div role="group" aria-label={t.time} className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
               {day.slots.map((s) => {
                 const active = value?.slot.key === s.key;
                 return (

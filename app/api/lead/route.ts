@@ -138,8 +138,16 @@ export async function POST(req: Request) {
   );
 }
 
-/** Человекочитаемый источник заявки для уведомления. */
-function sourceLabel(source: unknown): string {
+/**
+ * Человекочитаемый источник заявки для уведомления. Заявки с английских
+ * страниц помечены «(EN)»: менеджер отвечает клиенту по-английски.
+ */
+function sourceLabel(data: LeadBody): string {
+  const label = sourceName(data.source);
+  return str(data.locale) === "en" ? `${label} (EN)` : label;
+}
+
+function sourceName(source: unknown): string {
   const s = str(source);
   if (s === "quiz") return "Квиз";
   if (s === "b2b") return "B2B-лендинг";
@@ -161,7 +169,7 @@ function notifyNewLead(data: LeadBody, qualified: boolean): Promise<void> {
   return notify(
     "🆕 Новая заявка с сайта",
     {
-      Источник: sourceLabel(data.source),
+      Источник: sourceLabel(data),
       Имя: str(data.name),
       Компания: str(data.company),
       Email: str(data.email),
@@ -192,7 +200,7 @@ function notifyNewLead(data: LeadBody, qualified: boolean): Promise<void> {
         buildLeadTelegramText(
           {
             source,
-            sourceLabel: sourceLabel(data.source),
+            sourceLabel: sourceLabel(data),
             qualified,
             name: str(data.name),
             company: str(data.company),
@@ -207,6 +215,7 @@ function notifyNewLead(data: LeadBody, qualified: boolean): Promise<void> {
             bin: str(data.bin),
             tags: str(data.tags),
             slot: str(data.slot),
+            locale: str(data.locale),
             utm,
           },
           tz,
@@ -276,7 +285,7 @@ function buildKeyCrmData(data: LeadBody) {
   if (str(data.inquiry)) comment.push(`Тип запроса: ${str(data.inquiry)}`);
   if (str(data.slot)) comment.push(`Слот звонка: ${str(data.slot)}`);
   if (str(data.tags)) comment.push(`Теги: ${str(data.tags)}`);
-  if (str(data.source)) comment.push(`Источник: ${sourceLabel(data.source)}`);
+  if (str(data.source)) comment.push(`Источник: ${sourceLabel(data)}`);
   const utm = Object.entries(utmOf(data))
     .filter(([, v]) => v)
     .map(([k, v]) => `${k}=${v}`)

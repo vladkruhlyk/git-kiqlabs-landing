@@ -15,5 +15,5 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 export default async function B2BCallPage({ searchParams }: Props) {
   const raw = (await searchParams).country;
   const country = parseCountry(Array.isArray(raw) ? raw[0] : raw);
-  return <QuizFlow presetCountry={country?.code} booking />;
+  return <QuizFlow lang="ru" presetCountry={country?.code} booking />;
 }

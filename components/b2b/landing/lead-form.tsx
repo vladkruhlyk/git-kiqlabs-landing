@@ -21,16 +21,18 @@ import {
   PHONE,
   TAG_LOW_VOLUME,
   VOLUMES,
-  keepAmounts,
+  optionLabel,
 } from "@/lib/b2b/constants";
 import {
   COUNTRIES,
   COUNTRY_LIST,
   OTHER_FLAG,
+  countryName,
   detectCountry,
   phoneLength,
   type CountryCode,
 } from "@/lib/b2b/countries";
+import type { B2BLang } from "@/lib/b2b/i18n";
 import { getAttribution, getMetaCookies } from "@/lib/b2b/attribution";
 import { submitLead } from "@/lib/lead";
 
@@ -42,13 +44,78 @@ const ORDER: FieldKey[] = ["company", "businessType", "country", "volume", "name
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-const BUSINESS_OPTIONS = BUSINESS_TYPES.map((t) => ({ value: t, label: t }));
-const COUNTRY_OPTIONS = [
-  ...COUNTRY_LIST.map((c) => ({ value: c.code, label: `${c.flag} ${c.name}` })),
-  { value: "other", label: `${OTHER_FLAG} Другая` },
-];
+const TEXT = {
+  ru: {
+    errors: {
+      company: "Укажите название компании",
+      businessType: "Выберите тип бизнеса",
+      country: "Выберите страну поставки",
+      volume: "Выберите объём закупки",
+      name: "Укажите ФИО",
+      email: "Укажите рабочий email",
+      phone: "Проверьте номер телефона",
+    },
+    doneTitle: "Заявка принята",
+    doneBody:
+      "Менеджер свяжется в течение 2 часов. Подготовьте список SKU или категорий — так прайс будет точнее.",
+    company: "Компания",
+    businessType: "Тип бизнеса",
+    choose: "Выберите",
+    country: "Страна поставки",
+    otherCountry: "Другая",
+    volume: "Объём закупки в месяц",
+    lowVolume:
+      "Минимальный заказ — $5 000 на один бренд. Отправьте заявку — менеджер поможет подобрать позиции под этот объём.",
+    name: "ФИО",
+    email: "Рабочий email",
+    phone: "Телефон",
+    comment: "Комментарий или список SKU",
+    commentPlaceholder: "Например: NOW Foods D3, Optimum Nutrition Whey",
+    sendError: `Не удалось отправить заявку. Попробуйте ещё раз или позвоните: ${PHONE}.`,
+    sending: "Отправляем…",
+    submit: "Получить B2B-прайс",
+    note: "Только для юридических лиц. Ответим в течение 2 часов в рабочее время.",
+  },
+  en: {
+    errors: {
+      company: "Enter your company name",
+      businessType: "Select your business type",
+      country: "Select the destination country",
+      volume: "Select your purchase volume",
+      name: "Enter your full name",
+      email: "Enter your work email",
+      phone: "Check your phone number",
+    },
+    doneTitle: "Request received",
+    doneBody:
+      "A manager will contact you within 2 hours. Have your list of SKUs or categories ready — it makes the price list more accurate.",
+    company: "Company",
+    businessType: "Business type",
+    choose: "Select",
+    country: "Destination country",
+    otherCountry: "Other",
+    volume: "Monthly purchase volume",
+    lowVolume:
+      "The minimum order is $5,000 per brand. Send your request anyway — a manager will help you choose items for this volume.",
+    name: "Full name",
+    email: "Work email",
+    phone: "Phone",
+    comment: "Comment or SKU list",
+    commentPlaceholder: "E.g. NOW Foods D3, Optimum Nutrition Whey",
+    sendError: `We couldn't send your request. Please try again or call us: ${PHONE}.`,
+    sending: "Sending…",
+    submit: "Get the B2B price list",
+    note: "Legal entities only. We reply within 2 hours during business hours.",
+  },
+} satisfies Record<B2BLang, unknown>;
 
-export function LeadForm() {
+export function LeadForm({ lang }: { lang: B2BLang }) {
+  const t = TEXT[lang];
+  const businessOptions = BUSINESS_TYPES.map((v) => ({ value: v, label: optionLabel(v, lang) }));
+  const countryOptions = [
+    ...COUNTRY_LIST.map((c) => ({ value: c.code, label: `${c.flag} ${countryName(c, lang)}` })),
+    { value: "other", label: `${OTHER_FLAG} ${t.otherCountry}` },
+  ];
   const [company, setCompany] = useState("");
   const [businessType, setBusinessType] = useState("");
   const [country, setCountry] = useState<"" | CountryCode | "other">("");
@@ -92,13 +159,13 @@ export function LeadForm() {
 
   const validate = (): Errors => {
     const e: Errors = {};
-    if (!company.trim()) e.company = "Укажите название компании";
-    if (!businessType) e.businessType = "Выберите тип бизнеса";
-    if (!country) e.country = "Выберите страну поставки";
-    if (!volume) e.volume = "Выберите объём закупки";
-    if (name.trim().length < 2) e.name = "Укажите ФИО";
-    if (!EMAIL_RE.test(email.trim())) e.email = "Укажите рабочий email";
-    if (!isPhoneValid(dial, phone)) e.phone = "Проверьте номер телефона";
+    if (!company.trim()) e.company = t.errors.company;
+    if (!businessType) e.businessType = t.errors.businessType;
+    if (!country) e.country = t.errors.country;
+    if (!volume) e.volume = t.errors.volume;
+    if (name.trim().length < 2) e.name = t.errors.name;
+    if (!EMAIL_RE.test(email.trim())) e.email = t.errors.email;
+    if (!isPhoneValid(dial, phone)) e.phone = t.errors.phone;
     return e;
   };
 
@@ -133,7 +200,7 @@ export function LeadForm() {
       utm,
       fbp,
       fbc,
-      locale: "ru",
+      locale: lang,
     });
     setStatus(res.ok ? "done" : "error");
   };
@@ -142,10 +209,9 @@ export function LeadForm() {
     return (
       <Card ref={doneRef} className="p-8 text-center sm:p-10">
         <CircleCheck aria-hidden className="mx-auto size-12 text-[var(--color-signal-blue)]" strokeWidth={1.5} />
-        <h3 className="mt-5 text-[28px] font-semibold leading-[1.4]">Заявка принята</h3>
+        <h3 className="mt-5 text-[28px] font-semibold leading-[1.4]">{t.doneTitle}</h3>
         <p className="mx-auto mt-3 max-w-[480px] text-[16px] leading-[1.5] text-[var(--color-slate-gray)]">
-          Менеджер свяжется в течение 2 часов. Подготовьте список SKU или категорий — так
-          прайс будет точнее.
+          {t.doneBody}
         </p>
       </Card>
     );
@@ -155,7 +221,7 @@ export function LeadForm() {
     <Card className="p-5 sm:p-8">
       <form noValidate onSubmit={onSubmit} className="space-y-5">
         <div className="grid gap-5 sm:grid-cols-2">
-          <Field label="Компания" htmlFor="lf-company" error={errors.company}>
+          <Field label={t.company} htmlFor="lf-company" error={errors.company}>
             <Input
               id="lf-company"
               autoComplete="organization"
@@ -167,11 +233,11 @@ export function LeadForm() {
               }}
             />
           </Field>
-          <Field label="Тип бизнеса" htmlFor="lf-businessType" error={errors.businessType}>
+          <Field label={t.businessType} htmlFor="lf-businessType" error={errors.businessType}>
             <Select
               id="lf-businessType"
-              placeholder="Выберите"
-              options={BUSINESS_OPTIONS}
+              placeholder={t.choose}
+              options={businessOptions}
               value={businessType}
               invalid={!!errors.businessType}
               onChange={(e) => {
@@ -181,15 +247,15 @@ export function LeadForm() {
             />
           </Field>
           <Field
-            label="Страна поставки"
+            label={t.country}
             htmlFor="lf-country"
             error={errors.country}
             className="sm:col-span-2"
           >
             <Select
               id="lf-country"
-              placeholder="Выберите"
-              options={COUNTRY_OPTIONS}
+              placeholder={t.choose}
+              options={countryOptions}
               value={country}
               invalid={!!errors.country}
               onChange={(e) => onCountry(e.target.value as "" | CountryCode | "other")}
@@ -202,7 +268,7 @@ export function LeadForm() {
             id="lf-volume-label"
             className="mb-2 text-[14px] font-medium leading-[1.4] text-[var(--color-ink-navy)]"
           >
-            Объём закупки в месяц
+            {t.volume}
           </div>
           <div className="grid grid-cols-2 gap-3">
             {VOLUMES.map((v, i) => (
@@ -215,15 +281,12 @@ export function LeadForm() {
                   clear("volume");
                 }}
               >
-                {keepAmounts(v)}
+                {optionLabel(v, lang)}
               </OptionCard>
             ))}
           </div>
           {volume === LOW_VOLUME && (
-            <InfoNote className="mt-3">
-              Минимальный заказ — $5 000 на один бренд. Отправьте заявку —
-              менеджер поможет подобрать позиции под этот объём.
-            </InfoNote>
+            <InfoNote className="mt-3">{t.lowVolume}</InfoNote>
           )}
           {errors.volume && (
             <p role="alert" className="mt-1.5 text-[12px] leading-[1.5] text-[var(--color-error)]">
@@ -233,7 +296,7 @@ export function LeadForm() {
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2">
-          <Field label="ФИО" htmlFor="lf-name" error={errors.name}>
+          <Field label={t.name} htmlFor="lf-name" error={errors.name}>
             <Input
               id="lf-name"
               autoComplete="name"
@@ -245,7 +308,7 @@ export function LeadForm() {
               }}
             />
           </Field>
-          <Field label="Рабочий email" htmlFor="lf-email" error={errors.email}>
+          <Field label={t.email} htmlFor="lf-email" error={errors.email}>
             <Input
               id="lf-email"
               type="email"
@@ -261,8 +324,9 @@ export function LeadForm() {
           </Field>
         </div>
 
-        <Field label="Телефон" htmlFor="lf-phone" error={errors.phone}>
+        <Field label={t.phone} htmlFor="lf-phone" error={errors.phone}>
           <PhoneInput
+            lang={lang}
             id="lf-phone"
             dial={dial}
             onDialChange={onDial}
@@ -275,27 +339,27 @@ export function LeadForm() {
           />
         </Field>
 
-        <Field label="Комментарий или список SKU" htmlFor="lf-comment" optional>
+        <Field label={t.comment} htmlFor="lf-comment" optional={lang}>
           <Textarea
             id="lf-comment"
             rows={3}
             value={comment}
-            placeholder="Например: NOW Foods D3, Optimum Nutrition Whey"
+            placeholder={t.commentPlaceholder}
             onChange={(e) => setComment(e.target.value)}
           />
         </Field>
 
         {status === "error" && (
           <p role="alert" className="text-[14px] leading-[1.5] text-[var(--color-error)]">
-            Не удалось отправить заявку. Попробуйте ещё раз или позвоните: {PHONE}.
+            {t.sendError}
           </p>
         )}
 
         <Button type="submit" size="lg" full disabled={status === "sending"}>
-          {status === "sending" ? "Отправляем…" : "Получить B2B-прайс"}
+          {status === "sending" ? t.sending : t.submit}
         </Button>
         <p className="text-center text-[14px] leading-[1.4] text-[var(--color-slate-gray)]">
-          Только для юридических лиц. Ответим в течение 2 часов в рабочее время.
+          {t.note}
         </p>
       </form>
     </Card>

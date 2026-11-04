@@ -9,6 +9,7 @@ import {
   phoneLength,
   type CountryCode,
 } from "@/lib/b2b/countries";
+import type { B2BLang } from "@/lib/b2b/i18n";
 
 // Поле ввода по системе: заливка Pebble, hairline-рамка, радиус 8px.
 // 16px текста — чтобы iOS не зумил страницу при фокусе.
@@ -27,7 +28,8 @@ export function Field({
 }: {
   label: string;
   htmlFor?: string;
-  optional?: boolean;
+  /** Пометка «(необязательно)» на языке страницы. */
+  optional?: B2BLang;
   error?: string;
   className?: string;
   children: React.ReactNode;
@@ -40,7 +42,9 @@ export function Field({
       >
         {label}
         {optional && (
-          <span className="font-normal text-[var(--color-slate-gray)]"> (необязательно)</span>
+          <span className="font-normal text-[var(--color-slate-gray)]">
+            {optional === "en" ? " (optional)" : " (необязательно)"}
+          </span>
         )}
       </label>
       {children}
@@ -157,6 +161,7 @@ export function isPhoneValid(dial: DialChoice, value: string): boolean {
  * (для «Другой» — номер целиком, как ввёл пользователь).
  */
 export function PhoneInput({
+  lang,
   id,
   dial,
   onDialChange,
@@ -164,6 +169,7 @@ export function PhoneInput({
   onChange,
   invalid,
 }: {
+  lang: B2BLang;
   id?: string;
   dial: DialChoice;
   onDialChange: (d: DialChoice) => void;
@@ -189,7 +195,7 @@ export function PhoneInput({
     <div className="flex gap-2">
       <div className="relative w-[128px] shrink-0">
         <select
-          aria-label="Код страны"
+          aria-label={lang === "en" ? "Country code" : "Код страны"}
           value={dial}
           onChange={(e) => onDialChange(e.target.value as DialChoice)}
           className={cn(inputClass, "appearance-none pr-8")}
@@ -199,7 +205,9 @@ export function PhoneInput({
               {c.flag} {c.dial}
             </option>
           ))}
-          <option value="other">{OTHER_FLAG} Другой</option>
+          <option value="other">
+            {OTHER_FLAG} {lang === "en" ? "Other" : "Другой"}
+          </option>
         </select>
         <ChevronDown
           aria-hidden

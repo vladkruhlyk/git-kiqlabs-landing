@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function B2BPage() {
-  return <B2BLanding />;
+  return <B2BLanding lang="ru" />;
 }

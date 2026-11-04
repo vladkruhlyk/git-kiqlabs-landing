@@ -38,6 +38,8 @@ export type LeadTelegramInput = {
   bin: string;
   tags: string;
   slot: string;
+  /** Язык страницы заявки: "en" — клиенту отвечаем по-английски. */
+  locale: string;
   utm: Record<string, string>;
 };
 
@@ -122,6 +124,7 @@ export function buildLeadTelegramText(d: LeadTelegramInput, tz: string): string 
     ...row("📞", TG_NICK.test(d.phone) ? "Telegram" : "Телефон", phone, true),
     ...row("✉️", "Email", d.email),
     ...(links ? [`💬 Написать: ${links}`] : []),
+    ...(d.locale === "en" ? ["🇬🇧 <b>Язык:</b> английский — отвечать по-английски"] : []),
   ];
 
   const business = [

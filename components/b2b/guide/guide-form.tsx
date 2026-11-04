@@ -13,8 +13,9 @@ import {
   isPhoneValid,
   type DialChoice,
 } from "@/components/b2b/ui/form-controls";
-import { FACTS, GUIDE_BUSINESS_TYPES, PHONE } from "@/lib/b2b/constants";
+import { FACTS, GUIDE_BUSINESS_TYPES, PHONE, optionLabel } from "@/lib/b2b/constants";
 import { detectCountry, type CountryCode } from "@/lib/b2b/countries";
+import type { B2BLang } from "@/lib/b2b/i18n";
 import { getAttribution, getMetaCookies } from "@/lib/b2b/attribution";
 import { submitLead } from "@/lib/lead";
 
@@ -22,19 +23,75 @@ type FieldKey = "company" | "businessType" | "email" | "phone";
 type Errors = Partial<Record<FieldKey, string>>;
 const ORDER: FieldKey[] = ["company", "businessType", "email", "phone"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const TYPE_OPTIONS = GUIDE_BUSINESS_TYPES.map((t) => ({ value: t, label: t }));
+const TEXT = {
+  ru: {
+    errors: {
+      company: "Укажите название компании",
+      businessType: "Выберите тип бизнеса",
+      email: "Укажите рабочий email",
+      phone: "Проверьте номер телефона",
+    },
+    ready: "Гайд готов",
+    download: "Скачать PDF",
+    upsellTitle: "Хотите такой же расчёт по вашим SKU?",
+    upsellBody: (priceIn: string) => `Персональный прайс за ${priceIn}`,
+    upsellCta: "Рассчитать закупку",
+    company: "Компания",
+    businessType: "Тип бизнеса",
+    choose: "Выберите",
+    email: "Рабочий email",
+    phone: "Телефон или WhatsApp",
+    sendError: `Не удалось отправить форму. Попробуйте ещё раз или позвоните: ${PHONE}.`,
+    sending: "Отправляем…",
+    submit: "Получить гайд",
+    note: "Ссылка на PDF появится сразу после отправки.",
+  },
+  en: {
+    errors: {
+      company: "Enter your company name",
+      businessType: "Select your business type",
+      email: "Enter your work email",
+      phone: "Check your phone number",
+    },
+    ready: "Your guide is ready",
+    download: "Download PDF",
+    upsellTitle: "Want the same breakdown for your SKUs?",
+    upsellBody: (priceIn: string) => `A personal price list in ${priceIn}`,
+    upsellCta: "Get a purchase estimate",
+    company: "Company",
+    businessType: "Business type",
+    choose: "Select",
+    email: "Work email",
+    phone: "Phone or WhatsApp",
+    sendError: `We couldn't send the form. Please try again or call us: ${PHONE}.`,
+    sending: "Sending…",
+    submit: "Get the guide",
+    note: "The PDF link appears right after you submit.",
+  },
+} satisfies Record<B2BLang, unknown>;
 
 export function GuideForm({
+  lang,
   countryCode,
   countryName,
   pdfUrl,
   guideTitle,
+  inquiry,
+  quizHref,
 }: {
+  lang: B2BLang;
   countryCode?: CountryCode;
+  /** Страна для заявки (по-русски). */
   countryName: string;
   pdfUrl: string;
+  /** Название гайда на языке страницы. */
   guideTitle: string;
+  /** Название гайда для заявки (по-русски). */
+  inquiry: string;
+  quizHref: string;
 }) {
+  const t = TEXT[lang];
+  const typeOptions = GUIDE_BUSINESS_TYPES.map((v) => ({ value: v, label: optionLabel(v, lang) }));
   const [company, setCompany] = useState("");
   const [businessType, setBusinessType] = useState("");
   const [email, setEmail] = useState("");
@@ -61,10 +118,10 @@ export function GuideForm({
     ev.preventDefault();
     if (status === "sending") return;
     const e: Errors = {};
-    if (!company.trim()) e.company = "Укажите название компании";
-    if (!businessType) e.businessType = "Выберите тип бизнеса";
-    if (!EMAIL_RE.test(email.trim())) e.email = "Укажите рабочий email";
-    if (!isPhoneValid(dial, phone)) e.phone = "Проверьте номер телефона";
+    if (!company.trim()) e.company = t.errors.company;
+    if (!businessType) e.businessType = t.errors.businessType;
+    if (!EMAIL_RE.test(email.trim())) e.email = t.errors.email;
+    if (!isPhoneValid(dial, phone)) e.phone = t.errors.phone;
     setErrors(e);
     const first = ORDER.find((k) => e[k]);
     if (first) {
@@ -80,7 +137,7 @@ export function GuideForm({
     const res = await submitLead(
       {
         source: "b2b-guide",
-        inquiry: guideTitle,
+        inquiry,
         company: company.trim(),
         role: businessType,
         email: email.trim(),
@@ -90,7 +147,7 @@ export function GuideForm({
         utm,
         fbp,
         fbc,
-        locale: "ru",
+        locale: lang,
       },
       { contentName: "guide" },
     );
@@ -98,28 +155,27 @@ export function GuideForm({
   };
 
   if (status === "done") {
-    const quizHref = `/b2b/quiz${countryCode ? `?country=${countryCode}` : ""}`;
     return (
       <div ref={doneRef} className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Card className="p-6 sm:p-8">
           <CircleCheck aria-hidden className="size-10 text-[var(--color-signal-blue)]" strokeWidth={1.5} />
-          <h3 className="mt-4 text-[28px] font-semibold leading-[1.4]">Гайд готов</h3>
+          <h3 className="mt-4 text-[28px] font-semibold leading-[1.4]">{t.ready}</h3>
           <p className="mt-2 text-[16px] leading-[1.5] text-[var(--color-slate-gray)]">{guideTitle}</p>
           <ButtonLink href={pdfUrl} target="_blank" rel="noopener" size="lg" full className="mt-6">
             <Download aria-hidden className="size-5" strokeWidth={2} />
-            Скачать PDF
+            {t.download}
           </ButtonLink>
         </Card>
         {/* Вторая кнопка — в отдельной карточке: синяя и тёмная CTA рядом конкурируют (Don'ts). */}
         <div className="rounded-[24px] bg-[var(--color-badge-fill)] p-6 sm:p-8">
           <h3 className="text-[24px] font-semibold leading-[1.4] text-[var(--color-ink-navy)]">
-            Хотите такой же расчёт по вашим SKU?
+            {t.upsellTitle}
           </h3>
           <p className="mt-2 text-[16px] leading-[1.5] text-[var(--color-deep-cobalt)]">
-            Персональный прайс за {FACTS.priceIn}
+            {t.upsellBody(FACTS[lang].priceIn)}
           </p>
           <ButtonLink href={quizHref} variant="dark" size="lg" full className="mt-6">
-            Рассчитать закупку
+            {t.upsellCta}
           </ButtonLink>
         </div>
       </div>
@@ -129,7 +185,7 @@ export function GuideForm({
   return (
     <Card className="p-5 sm:p-8">
       <form noValidate onSubmit={onSubmit} className="space-y-5">
-        <Field label="Компания" htmlFor="gf-company" error={errors.company}>
+        <Field label={t.company} htmlFor="gf-company" error={errors.company}>
           <Input
             id="gf-company"
             autoComplete="organization"
@@ -141,11 +197,11 @@ export function GuideForm({
             }}
           />
         </Field>
-        <Field label="Тип бизнеса" htmlFor="gf-businessType" error={errors.businessType}>
+        <Field label={t.businessType} htmlFor="gf-businessType" error={errors.businessType}>
           <Select
             id="gf-businessType"
-            placeholder="Выберите"
-            options={TYPE_OPTIONS}
+            placeholder={t.choose}
+            options={typeOptions}
             value={businessType}
             invalid={!!errors.businessType}
             onChange={(e) => {
@@ -154,7 +210,7 @@ export function GuideForm({
             }}
           />
         </Field>
-        <Field label="Рабочий email" htmlFor="gf-email" error={errors.email}>
+        <Field label={t.email} htmlFor="gf-email" error={errors.email}>
           <Input
             id="gf-email"
             type="email"
@@ -168,8 +224,9 @@ export function GuideForm({
             }}
           />
         </Field>
-        <Field label="Телефон или WhatsApp" htmlFor="gf-phone" error={errors.phone}>
+        <Field label={t.phone} htmlFor="gf-phone" error={errors.phone}>
           <PhoneInput
+            lang={lang}
             id="gf-phone"
             dial={dial}
             onDialChange={(d) => {
@@ -188,15 +245,15 @@ export function GuideForm({
 
         {status === "error" && (
           <p role="alert" className="text-[14px] leading-[1.5] text-[var(--color-error)]">
-            Не удалось отправить форму. Попробуйте ещё раз или позвоните: {PHONE}.
+            {t.sendError}
           </p>
         )}
 
         <Button type="submit" size="lg" full disabled={status === "sending"}>
-          {status === "sending" ? "Отправляем…" : "Получить гайд"}
+          {status === "sending" ? t.sending : t.submit}
         </Button>
         <p className="text-center text-[14px] leading-[1.4] text-[var(--color-slate-gray)]">
-          Ссылка на PDF появится сразу после отправки.
+          {t.note}
         </p>
       </form>
     </Card>

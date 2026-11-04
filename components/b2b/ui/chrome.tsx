@@ -1,6 +1,7 @@
 import { Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PHONE, PHONE_HREF } from "@/lib/b2b/constants";
+import type { B2BLang } from "@/lib/b2b/i18n";
 
 /** Контейнер страницы: максимум 1200px по DESIGN.md. */
 export function Container({ className, children }: { className?: string; children: React.ReactNode }) {
@@ -97,7 +98,7 @@ export function Header({ right }: { right: React.ReactNode }) {
   );
 }
 
-export function Footer({ className }: { className?: string }) {
+export function Footer({ lang, className }: { lang: B2BLang; className?: string }) {
   return (
     <footer
       className={cn(
@@ -108,7 +109,7 @@ export function Footer({ className }: { className?: string }) {
       <Container className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <Logo className="h-8" />
         <p className="text-[14px] font-medium leading-[1.4] text-[var(--color-slate-gray)]">
-          © 2026 KIQ Labs Global · Только B2B
+          © 2026 KIQ Labs Global · {lang === "en" ? "B2B only" : "Только B2B"}
         </p>
       </Container>
     </footer>

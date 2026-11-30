@@ -21,6 +21,12 @@ const SOURCE_ICONS: Record<string, string> = {
   contact: "✉️",
 };
 
+/** Что стало с карточкой в KeyCRM — показываем менеджерам в Telegram. */
+export type CrmStatus =
+  | { state: "ok" }
+  | { state: "off" }
+  | { state: "error"; detail: string };
+
 export type LeadTelegramInput = {
   source: string;
   sourceLabel: string;
@@ -41,6 +47,8 @@ export type LeadTelegramInput = {
   /** Язык страницы заявки: "en" — клиенту отвечаем по-английски. */
   locale: string;
   utm: Record<string, string>;
+  /** Создалась ли карточка в KeyCRM. */
+  crm?: CrmStatus;
 };
 
 const h = escapeHtml;
@@ -160,13 +168,22 @@ export function buildLeadTelegramText(d: LeadTelegramInput, tz: string): string 
     .map((k) => d.utm[k])
     .filter(Boolean);
 
+  // Сбой CRM — сразу под шапкой, чтобы менеджер завёл лид вручную.
+  const crmAlert =
+    d.crm?.state === "error"
+      ? [`❌ <b>В KeyCRM не попала:</b> ${h(d.crm.detail)}`, "Заведите вручную"]
+      : d.crm?.state === "off"
+        ? ["⚠️ <b>KeyCRM не подключена</b> — нет KEYCRM_API_TOKEN в Vercel"]
+        : [];
+
   const footer = [
     `<i>🕒 ${h(stamp(tz))} · ${sourceIcon(d.source)} ${h(d.sourceLabel)}</i>`,
+    ...(d.crm?.state === "ok" ? ["<i>🗂 KeyCRM: карточка создана</i>"] : []),
     ...(utm.length ? [`<i>📣 ${h(utm.join(" · "))}</i>`] : []),
   ];
 
   return [
-    head.join("\n"),
+    [...head, ...crmAlert].join("\n"),
     LINE,
     blocks(contacts, business, call, message),
     LINE,

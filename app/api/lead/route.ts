@@ -1,6 +1,6 @@
 import { NextResponse, after } from "next/server";
 import { notify } from "@/lib/notify";
-import { buildLeadTelegramText } from "@/lib/lead-telegram";
+import { buildLeadTelegramText, type CrmStatus } from "@/lib/lead-telegram";
 import { sendCapiEvent } from "@/lib/meta-capi";
 import { isQualifiedLead } from "@/lib/b2b/qualify";
 
@@ -80,18 +80,22 @@ export async function POST(req: Request) {
   // Бэкап: всегда пишем заявку в лог сервера.
   console.log("[lead]", JSON.stringify(lead));
 
-  // Уведомление о конверсии (Telegram / Sheets / webhook) — после ответа,
-  // не блокируя и не ломая сабмит. Срабатывает всегда, даже если CRM/вебхук
-  // не настроены.
-  after(() => notifyNewLead(data, qualifiedByRules));
-
   // Шлём во все настроенные получатели параллельно.
+  let crm: CrmStatus = { state: "off" };
   const tasks: { name: string; run: () => Promise<boolean> }[] = [];
   if (process.env.LEAD_WEBHOOK_URL) {
     tasks.push({ name: "webhook", run: () => sendToWebhook(lead) });
   }
   if (process.env.KEYCRM_API_TOKEN) {
-    tasks.push({ name: "keycrm", run: () => sendToKeyCrm(card) });
+    tasks.push({
+      name: "keycrm",
+      run: async () => {
+        crm = await sendToKeyCrm(card);
+        return crm.state === "ok";
+      },
+    });
+  } else {
+    console.error("[lead] KEYCRM_API_TOKEN не задан — карточка в KeyCRM не создаётся");
   }
 
   const delivered: Record<string, boolean> = {};
@@ -105,6 +109,12 @@ export async function POST(req: Request) {
     });
     anyOk = Object.values(delivered).some(Boolean);
   }
+
+  // Уведомление (Telegram / Sheets / webhook) — после ответа, не блокируя
+  // сабмит. Уходит всегда, даже если CRM не настроена или упала: в Telegram
+  // карточке видно, создалась ли заявка в KeyCRM.
+  const crmStatus = crm;
+  after(() => notifyNewLead(data, qualifiedByRules, crmStatus));
 
   // QualifiedLead считаем только по реально принятой заявке — так же, как
   // браузер шлёт пиксель только при успешном ответе.
@@ -163,7 +173,7 @@ function sourceName(source: unknown): string {
 }
 
 /** Рассылает уведомление о новой заявке (Telegram / Sheets / webhook). */
-function notifyNewLead(data: LeadBody, qualified: boolean): Promise<void> {
+function notifyNewLead(data: LeadBody, qualified: boolean, crm: CrmStatus): Promise<void> {
   const source = str(data.source);
   const utm = utmOf(data);
   return notify(
@@ -217,6 +227,7 @@ function notifyNewLead(data: LeadBody, qualified: boolean): Promise<void> {
             slot: str(data.slot),
             locale: str(data.locale),
             utm,
+            crm,
           },
           tz,
         ),
@@ -243,8 +254,23 @@ async function sendToWebhook(lead: LeadBody): Promise<boolean> {
   }
 }
 
+/** «422 The given data was invalid: pipeline_id — …» из ответа KeyCRM. */
+function crmErrorDetail(status: number, body: string): string {
+  let text = "";
+  try {
+    const j = JSON.parse(body) as { message?: unknown; errors?: Record<string, unknown> };
+    const msg = typeof j.message === "string" ? j.message : "";
+    const [field, errs] = Object.entries(j.errors ?? {})[0] ?? [];
+    const first = Array.isArray(errs) ? String(errs[0] ?? "") : errs ? String(errs) : "";
+    text = [msg, field && first ? `${field} — ${first}` : ""].filter(Boolean).join(": ");
+  } catch {
+    text = body.replace(/\s+/g, " ").trim();
+  }
+  return `${status}${text ? ` ${text}` : ""}`.slice(0, 200);
+}
+
 /** Создаёт карточку лида напрямую в воронке KeyCRM. */
-async function sendToKeyCrm(card: Record<string, unknown>): Promise<boolean> {
+async function sendToKeyCrm(card: Record<string, unknown>): Promise<CrmStatus> {
   try {
     const res = await fetch(KEYCRM_URL, {
       method: "POST",
@@ -258,13 +284,26 @@ async function sendToKeyCrm(card: Record<string, unknown>): Promise<boolean> {
     if (!res.ok) {
       const body = await res.text().catch(() => "");
       console.error("[lead] KeyCRM ошибка", res.status, body.slice(0, 500));
-      return false;
+      return { state: "error", detail: crmErrorDetail(res.status, body) };
     }
-    return true;
+    return { state: "ok" };
   } catch (err) {
     console.error("[lead] ошибка запроса к KeyCRM", err);
-    return false;
+    return {
+      state: "error",
+      detail: `нет ответа: ${err instanceof Error ? err.message : String(err)}`.slice(0, 200),
+    };
   }
+}
+
+/**
+ * ID из переменной окружения: только положительное целое. «3 # комментарий»
+ * или мусор не должны превращаться в NaN (в JSON — null) и ронять карточку.
+ */
+function envId(name: string): number | undefined {
+  const m = (process.env[name] ?? "").trim().match(/^\d+/);
+  const n = m ? Number(m[0]) : NaN;
+  return n > 0 ? n : undefined;
 }
 
 /** Готовое тело карточки KeyCRM (POST /v1/pipelines/cards). */
@@ -302,11 +341,9 @@ function buildKeyCrmData(data: LeadBody) {
       phone: phone || undefined,
     },
   };
-  if (process.env.KEYCRM_PIPELINE_ID) {
-    card.pipeline_id = Number(process.env.KEYCRM_PIPELINE_ID);
-  }
-  if (process.env.KEYCRM_SOURCE_ID) {
-    card.source_id = Number(process.env.KEYCRM_SOURCE_ID);
-  }
+  const pipelineId = envId("KEYCRM_PIPELINE_ID");
+  const sourceId = envId("KEYCRM_SOURCE_ID");
+  if (pipelineId) card.pipeline_id = pipelineId;
+  if (sourceId) card.source_id = sourceId;
   return card;
 }

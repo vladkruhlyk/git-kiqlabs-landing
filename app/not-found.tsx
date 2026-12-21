@@ -20,7 +20,7 @@ export default function NotFound() {
             <Link href="/" className={buttonClass({ size: "lg" })}>
               На главную
             </Link>
-            <Link href="/insights" className={buttonClass({ variant: "dark", size: "lg" })}>
+            <Link href="/insights" className={buttonClass({ variant: "outline", size: "lg" })}>
               Статьи
             </Link>
           </div>

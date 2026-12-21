@@ -1,8 +1,8 @@
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { Check, X } from "lucide-react";
+import { BlobbedVisual } from "@/components/b2b/ui/blob";
 import { ProductCluster } from "@/components/b2b/ui/bottles";
-import { buttonClass } from "@/components/b2b/ui/button";
-import { Container, Section } from "@/components/b2b/ui/chrome";
+import { Card } from "@/components/b2b/ui/card";
+import { Section } from "@/components/b2b/ui/chrome";
 import { LogoStrip } from "@/components/b2b/ui/logo-strip";
 import { listArticles } from "@/lib/site/articles";
 import { siteBrands } from "@/lib/site/brands";
@@ -10,13 +10,11 @@ import { href, type Lang } from "@/lib/site/config";
 import { clients } from "@/lib/site/content/clients";
 import { HOME } from "@/lib/site/content/home";
 import { markets } from "@/lib/site/content/markets";
-import { services } from "@/lib/site/content/services";
 import { ui } from "@/lib/site/i18n";
 import { pageMetadata } from "@/lib/site/seo";
 import { organizationLd, websiteLd } from "@/lib/site/schema";
-import { ArticlesGrid, CtaBand, Eyebrow, FaqSection, PointsGrid, PrimaryCta, RowHeader } from "../blocks";
+import { ArticlesGrid, CtaBand, Eyebrow, FaqSection, PointsGrid, PrimaryCta, RowHeader, SecondaryLink, Steps } from "../blocks";
 import { BrandsGrid, MarketsMapBlock } from "../cards";
-import { IconTile } from "../icons";
 import { JsonLd } from "../json-ld";
 
 export function homeMetadata(lang: Lang) {
@@ -24,109 +22,85 @@ export function homeMetadata(lang: Lang) {
   return pageMetadata({ lang, path: "/", title: t.metaTitle, description: t.metaDescription, absoluteTitle: true });
 }
 
+/**
+ * Главная как продающая воронка: оффер → доверие (бренды) → выгода (сравнение
+ * с трейдером) → кому подходим → как работаем → бренды → рынки → статьи и FAQ
+ * → заявка. Один стиль: кремовый фон, белые карточки, синяя главная кнопка.
+ */
 export function HomePage({ lang }: { lang: Lang }) {
   const t = HOME[lang];
   const articles = listArticles(lang).slice(0, 3);
+  const L = (ru: string, en: string) => (lang === "en" ? en : ru);
+
   return (
     <main>
       <JsonLd data={[organizationLd(lang), websiteLd(lang)]} />
 
-      {/* ─── Первый экран: сцена с банками под плавающей шапкой, волной переходит
-          в тёмную полосу — слева заголовок, справа текст и кнопки ─── */}
-      <section className="-mt-[68px] px-3 sm:px-4">
-        <div className="overflow-hidden rounded-[32px] bg-[var(--color-ink-navy)]">
-          <div className="site-hero-gradient relative pt-24 lg:pt-28">
-            <Container className="pb-12 lg:pb-20">
-              <ProductCluster
-                eager
-                className="mx-auto w-full max-w-[720px]"
-                ids={["solgar-coq10", "vitamin-d3", "solgar-vitamin-d3", "now-magnesium-citrate", "triple-zinc", "solgar-vitamin-c", "now-vitamin-d3"]}
-              />
-            </Container>
-            {/* «Холмы»: два слоя волны уводят сцену в тёмную полосу */}
-            <svg aria-hidden viewBox="0 0 1440 140" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-[70px] w-full lg:h-[110px]">
-              <path d="M0 70 C 240 10, 480 110, 760 60 S 1200 10, 1440 70 V140 H0 Z" fill="#0b3558" fillOpacity="0.35" />
-              <path d="M0 100 C 300 50, 560 130, 860 90 S 1260 50, 1440 95 V140 H0 Z" fill="#0b3558" />
-            </svg>
-          </div>
-          <Container className="grid gap-8 pb-12 pt-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end lg:gap-14 lg:pb-16">
-            <h1 className="b2b-display text-balance text-[var(--color-paper)] lg:text-[54px] lg:leading-[1.08]">{t.title}</h1>
-            <div>
-              <p className="text-[18px] leading-[1.5] text-[var(--color-paper)]/85 lg:text-[20px]">{t.lead}</p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Link href={`${href(lang, "/contacts")}#form`} className={buttonClass({ variant: "light", size: "lg", className: "whitespace-nowrap" })}>
-                  {t.ctaPrimary} <ArrowRight aria-hidden className="size-4" />
-                </Link>
-                <Link href={href(lang, "/about")} className={buttonClass({ variant: "primary", size: "lg", className: "whitespace-nowrap" })}>
-                  {t.ctaSecondary} <ArrowRight aria-hidden className="size-4" />
-                </Link>
-              </div>
+      {/* ─── 1. Оффер: текст слева, компактный визуал справа ─── */}
+      <Section className="pb-8 pt-10 lg:pb-12 lg:pt-14">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
+          <div>
+            <Eyebrow>{t.kicker}</Eyebrow>
+            <h1 className="b2b-display mt-4 text-balance">{t.heroTitle}</h1>
+            <p className="b2b-lead mt-5 max-w-[560px]">{t.heroLead}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <PrimaryCta lang={lang} label={t.ctaPrimary} />
+              <SecondaryLink to={href(lang, "/brands")}>{t.allBrands}</SecondaryLink>
             </div>
-          </Container>
+            <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-[var(--color-hairline)] pt-6">
+              {t.trust.map((s) => (
+                <div key={s.label}>
+                  <dt className="sr-only">{s.label}</dt>
+                  <dd className="text-[22px] font-bold leading-[1.2] lg:text-[28px]">{s.value}</dd>
+                  <dd className="mt-1 text-[13px] leading-[1.4] text-[var(--color-slate-gray)] lg:text-[14px]">{s.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <BlobbedVisual className="mx-auto w-full max-w-[460px]">
+            <ProductCluster
+              eager
+              ids={["solgar-coq10", "vitamin-d3", "solgar-vitamin-d3", "now-magnesium-citrate", "triple-zinc", "solgar-vitamin-c", "now-vitamin-d3"]}
+            />
+          </BlobbedVisual>
         </div>
-      </section>
+      </Section>
 
-      <Section className="py-10 lg:py-12">
+      {/* ─── 2. Доверие: бренды ─── */}
+      <Section className="py-8 lg:py-10">
         <LogoStrip caption={t.brandsCaption} />
       </Section>
 
-      {/* ─── Как работаем: заголовок по центру и четыре карточки в ряд ─── */}
+      {/* ─── 3. Выгода: трейдер или напрямую ─── */}
       <Section>
-        <div className="text-center">
-          <Eyebrow>{lang === "en" ? "How it works" : "Как мы работаем"}</Eyebrow>
-          <h2 className="b2b-h2 mx-auto mt-4 max-w-[760px] text-balance">{t.processTitle}</h2>
-          <p className="b2b-lead mx-auto mt-4 max-w-[620px]">{t.processLead}</p>
-          <PrimaryCta lang={lang} label={t.ctaPrimary} className="mt-8" />
-        </div>
-        <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {t.process.map((s, i) => (
-            <li key={s.title} className="site-card-gradient flex min-h-[260px] flex-col rounded-[24px] border border-[var(--color-hairline)] p-6">
-              <span className="text-[14px] font-bold text-[var(--color-signal-blue)]">0{i + 1}</span>
-              <h3 className="mt-3 text-[22px] font-bold leading-[1.25]">{s.title}</h3>
-              <p className="mt-3 text-[15px] leading-[1.5] text-[var(--color-slate-gray)]">{s.body}</p>
-            </li>
-          ))}
-        </ol>
+        <RowHeader eyebrow={L("Почему напрямую", "Why direct")} title={t.compareTitle} lead={t.compareLead} />
+        <Card className="mt-10 overflow-hidden p-0">
+          <div className="hidden grid-cols-[1.1fr_1fr_1fr] border-b border-[var(--color-hairline)] bg-[var(--color-pebble)] px-6 py-4 text-[14px] font-semibold text-[var(--color-slate-gray)] md:grid">
+            <span>{t.compareCols.param}</span>
+            <span>{t.compareCols.trader}</span>
+            <span className="text-[var(--color-signal-blue)]">{t.compareCols.kiq}</span>
+          </div>
+          <ul className="divide-y divide-[var(--color-hairline)]">
+            {t.compare.map((r) => (
+              <li key={r.param} className="grid gap-2 px-6 py-5 md:grid-cols-[1.1fr_1fr_1fr] md:items-center md:gap-4">
+                <span className="text-[17px] font-semibold">{r.param}</span>
+                <span className="flex items-start gap-2 text-[15px] text-[var(--color-slate-gray)]">
+                  <X aria-hidden className="mt-0.5 size-4 shrink-0 text-[var(--color-mist-gray)]" strokeWidth={2.5} />
+                  {r.trader}
+                </span>
+                <span className="flex items-start gap-2 text-[15px] font-semibold">
+                  <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-[var(--color-signal-blue)]" strokeWidth={2.5} />
+                  {r.kiq}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Card>
       </Section>
 
-      {/* ─── Услуги: список слева, визуал справа ─── */}
+      {/* ─── 4. Кому подходим ─── */}
       <Section>
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
-          <div>
-            <Eyebrow>{lang === "en" ? "Services" : "Услуги"}</Eyebrow>
-            <h2 className="b2b-h2 mt-4 text-balance">{t.servicesTitle}</h2>
-            <ul className="mt-8 divide-y divide-[var(--color-hairline)] border-t border-[var(--color-hairline)]">
-              {services(lang).map((s) => (
-                <li key={s.slug}>
-                  <Link href={href(lang, `/services/${s.slug}`)} className="group flex items-start gap-4 py-6">
-                    <IconTile name={s.icon} className="size-10 rounded-[10px] [&>svg]:size-5" />
-                    <span className="flex-1">
-                      <span className="block text-[18px] font-semibold leading-[1.4]">{s.name}</span>
-                      <span className="mt-1 block text-[15px] leading-[1.5] text-[var(--color-slate-gray)]">{s.short}</span>
-                    </span>
-                    <span className="grid size-9 shrink-0 place-items-center rounded-[8px] bg-[var(--color-pebble)] text-[var(--color-ink-navy)] transition-colors group-hover:bg-[var(--color-ink-navy)] group-hover:text-[var(--color-paper)]">
-                      <ArrowUpRight aria-hidden className="size-4" />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="site-hero-gradient rounded-[32px] p-6 sm:p-10">
-            <ul className="grid grid-cols-2 gap-3">
-              {t.stats.map((s) => (
-                <li key={s.label} className="rounded-[20px] bg-[var(--color-paper)] p-5 b2b-shadow-card">
-                  <div className="text-[26px] font-bold leading-[1.15] lg:text-[34px]">{s.value}</div>
-                  <div className="mt-2 text-[14px] leading-[1.4] text-[var(--color-slate-gray)]">{s.label}</div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </Section>
-
-      <Section>
-        <RowHeader eyebrow={lang === "en" ? "Clients" : "Клиенты"} title={t.clientsTitle} lead={t.clientsLead} />
+        <RowHeader eyebrow={L("Клиенты", "Clients")} title={t.clientsTitle} lead={t.clientsLead} />
         <div className="mt-10">
           <PointsGrid
             lang={lang}
@@ -135,23 +109,34 @@ export function HomePage({ lang }: { lang: Lang }) {
         </div>
       </Section>
 
+      {/* ─── 5. Как работаем ─── */}
       <Section>
-        <RowHeader eyebrow={lang === "en" ? "Brands" : "Бренды"} title={t.brandsTitle} link={{ to: href(lang, "/brands"), label: t.allBrands }} />
+        <RowHeader eyebrow={L("Как мы работаем", "How it works")} title={t.processTitle} />
+        <Card className="mt-10 p-6 lg:p-10">
+          <Steps steps={t.process} />
+        </Card>
+      </Section>
+
+      {/* ─── 6. Бренды ─── */}
+      <Section>
+        <RowHeader eyebrow={L("Бренды", "Brands")} title={t.brandsTitle} lead={t.brandsLead} link={{ to: href(lang, "/brands"), label: t.allBrands }} />
         <div className="mt-10">
           <BrandsGrid lang={lang} brands={siteBrands(lang)} />
         </div>
       </Section>
 
+      {/* ─── 7. Рынки ─── */}
       <Section>
-        <RowHeader eyebrow={lang === "en" ? "Markets" : "Рынки"} title={t.marketsTitle} lead={t.marketsLead} link={{ to: href(lang, "/markets"), label: t.allMarkets }} />
+        <RowHeader eyebrow={L("Рынки", "Markets")} title={t.marketsTitle} lead={t.marketsLead} link={{ to: href(lang, "/markets"), label: t.allMarkets }} />
         <div className="mt-10">
           <MarketsMapBlock lang={lang} markets={markets(lang)} />
         </div>
       </Section>
 
+      {/* ─── 8. Статьи и FAQ ─── */}
       {articles.length > 0 && (
         <Section>
-          <RowHeader eyebrow={lang === "en" ? "Insights" : "Статьи"} title={t.insightsTitle} lead={t.insightsLead} link={{ to: href(lang, "/insights"), label: ui(lang).allArticles }} />
+          <RowHeader eyebrow={L("Статьи", "Insights")} title={t.insightsTitle} lead={t.insightsLead} link={{ to: href(lang, "/insights"), label: ui(lang).allArticles }} />
           <div className="mt-10">
             <ArticlesGrid lang={lang} articles={articles} />
           </div>
@@ -159,6 +144,8 @@ export function HomePage({ lang }: { lang: Lang }) {
       )}
 
       <FaqSection lang={lang} items={t.faq} title={t.faqTitle} />
+
+      {/* ─── 9. Заявка ─── */}
       <CtaBand lang={lang} />
     </main>
   );

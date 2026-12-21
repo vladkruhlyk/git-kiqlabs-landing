@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, Check, ChevronRight } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, Phone } from "lucide-react";
 import { Accordion } from "@/components/b2b/ui/accordion";
-import { ProductCluster } from "@/components/b2b/ui/bottles";
 import { buttonClass } from "@/components/b2b/ui/button";
 import { Badge, Card } from "@/components/b2b/ui/card";
 import { Container, Section, SectionHeader } from "@/components/b2b/ui/chrome";
+import { PHONE, PHONE_HREF } from "@/lib/b2b/constants";
 import type { ArticleSummary } from "@/lib/site/articles";
 import { href, type Lang } from "@/lib/site/config";
 import type { IconName, Point, QA } from "@/lib/site/content/types";
@@ -84,12 +84,12 @@ export function PageHero({
   visual?: React.ReactNode;
 }) {
   return (
-    <section className="relative pb-12 pt-4 lg:pb-16 lg:pt-6">
+    <section className="relative pb-12 pt-6 lg:pb-16 lg:pt-8">
       <Container>
         {crumbs && <Breadcrumbs lang={lang} crumbs={crumbs} />}
         <div
           className={cn(
-            "site-soft-gradient mt-4 grid grid-cols-1 items-center gap-12 rounded-[32px] px-6 py-10 sm:px-10 lg:mt-5 lg:px-14 lg:py-16",
+            "mt-8 grid grid-cols-1 items-center gap-12 lg:mt-10",
             visual && "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16",
           )}
         >
@@ -109,7 +109,7 @@ export function PageHero({
 
 export function PrimaryCta({ lang, label, className }: { lang: Lang; label?: string; className?: string }) {
   return (
-    <Link href={`${href(lang, "/contacts")}#form`} className={buttonClass({ variant: "dark", size: "lg", className: cn("w-full sm:w-auto", className) })}>
+    <Link href={`${href(lang, "/contacts")}#form`} className={buttonClass({ variant: "primary", size: "lg", className: cn("w-full sm:w-auto", className) })}>
       {label ?? ui(lang).cta}
     </Link>
   );
@@ -205,9 +205,11 @@ export function FaqSection({ lang, items, title }: { lang: Lang; items: readonly
   return (
     <Section>
       <JsonLd data={faqLd(items)} />
-      <Eyebrow className="text-center">{lang === "en" ? "FAQ" : "Вопросы и ответы"}</Eyebrow>
-      <SectionHeader title={title ?? ui(lang).faq} className="mt-4" />
-      <div className="mx-auto mt-10 max-w-[800px]">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+        <div>
+          <Eyebrow>{lang === "en" ? "FAQ" : "Вопросы и ответы"}</Eyebrow>
+          <h2 className="b2b-h2 mt-3 text-balance">{title ?? ui(lang).faq}</h2>
+        </div>
         <Accordion items={items} />
       </div>
     </Section>
@@ -219,19 +221,19 @@ export function FaqSection({ lang, items, title }: { lang: Lang; items: readonly
 export function CtaBand({ lang, title, body, button }: { lang: Lang; title?: string; body?: string; button?: string }) {
   const t = ui(lang).ctaBand;
   return (
-    <Section className="pb-4 lg:pb-6">
-      <div className="text-center">
-        <Eyebrow>{lang === "en" ? "Get started" : "Начать работу"}</Eyebrow>
-        <h2 className="b2b-h2 mx-auto mt-4 max-w-[760px] text-balance">{title ?? t.title}</h2>
-        <p className="b2b-lead mx-auto mt-4 max-w-[600px]">{body ?? t.body}</p>
-        <PrimaryCta lang={lang} label={button ?? t.button} className="mt-8" />
-        <p className="mt-4 text-[14px] leading-[1.4] text-[var(--color-slate-gray)]">{ui(lang).onlyB2B}</p>
-      </div>
-      <div className="site-hero-gradient relative mx-auto mt-12 overflow-hidden rounded-[32px] px-6 pt-10 sm:px-16">
-        <ProductCluster
-          className="mx-auto w-full max-w-[560px]"
-          ids={["solgar-coq10", "vitamin-d3", "solgar-vitamin-d3", "now-magnesium-citrate", "triple-zinc", "solgar-vitamin-c", "now-vitamin-d3"]}
-        />
+    <Section>
+      <div className="grid gap-8 rounded-[28px] bg-[var(--color-ink-navy)] px-6 py-10 text-[var(--color-paper)] sm:px-12 lg:grid-cols-[minmax(0,1.3fr)_auto] lg:items-center lg:gap-16 lg:py-14">
+        <div>
+          <h2 className="b2b-h2 text-balance text-[var(--color-paper)]">{title ?? t.title}</h2>
+          <p className="mt-4 max-w-[620px] text-[18px] leading-[1.5] text-[var(--color-mist-gray)]">{body ?? t.body}</p>
+        </div>
+        <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+          <PrimaryCta lang={lang} label={button ?? t.button} />
+          <a href={PHONE_HREF} className={buttonClass({ variant: "ghost", size: "lg", className: "w-full whitespace-nowrap sm:w-auto" })}>
+            <Phone aria-hidden className="size-4" />
+            {PHONE}
+          </a>
+        </div>
       </div>
     </Section>
   );

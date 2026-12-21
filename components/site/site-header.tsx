@@ -44,7 +44,7 @@ function FeaturedCard({ lang, featured }: { lang: Lang; featured?: FeaturedArtic
   const bottle = BOTTLE_IMAGES["solgar-vitamin-c"];
   return (
     <Link href={featured.href} className="group flex w-[260px] shrink-0 flex-col overflow-hidden rounded-[16px] border border-[var(--color-hairline)] bg-[var(--color-paper)]">
-      <span className="site-soft-gradient flex h-[120px] items-end justify-center pt-4">
+      <span className="flex h-[120px] items-end justify-center bg-[var(--color-pebble)] pt-4">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={bottle.src} alt="" width={bottle.w} height={bottle.h} className="h-[104px] w-auto b2b-shelf-shadow" loading="lazy" />
       </span>
@@ -218,7 +218,7 @@ export function SiteHeader({ lang, featured }: { lang: Lang; featured?: Featured
             </a>
             <Link
               href={`${href(lang, "/contacts")}#form`}
-              className={buttonClass({ variant: "dark", size: "md", className: "hidden rounded-[10px] py-2 text-[14px] sm:inline-flex" })}
+              className={buttonClass({ variant: "primary", size: "md", className: "hidden rounded-[10px] py-2 text-[14px] sm:inline-flex" })}
             >
               {t.cta}
             </Link>
@@ -264,7 +264,7 @@ export function SiteHeader({ lang, featured }: { lang: Lang; featured?: Featured
                 </li>
               ))}
             </ul>
-            <Link href={`${href(lang, "/contacts")}#form`} className={buttonClass({ variant: "dark", size: "lg", full: true, className: "mt-6" })}>
+            <Link href={`${href(lang, "/contacts")}#form`} className={buttonClass({ variant: "primary", size: "lg", full: true, className: "mt-6" })}>
               {t.cta}
             </Link>
             <a href={PHONE_HREF} className="mt-4 flex items-center justify-center gap-2 text-[16px] font-semibold text-[var(--color-ink-navy)]">

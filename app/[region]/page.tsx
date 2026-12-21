@@ -21,7 +21,8 @@ export async function generateMetadata({
   return {
     title: r.content.metaTitle,
     description: r.content.metaDescription,
-    alternates: { canonical: `/${r.slug}` },
+    // Гео-лендинги — под рекламу; в поиске страну представляют /markets/<страна>.
+    robots: { index: false, follow: true },
     openGraph: {
       title: r.content.metaTitle,
       description: r.content.metaDescription,

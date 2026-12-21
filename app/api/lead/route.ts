@@ -2,7 +2,7 @@ import { NextResponse, after } from "next/server";
 import { notify } from "@/lib/notify";
 import { buildLeadTelegramText, type CrmStatus } from "@/lib/lead-telegram";
 import { sendCapiEvent } from "@/lib/meta-capi";
-import { isQualifiedLead } from "@/lib/b2b/qualify";
+import { isB2BSource, isQualifiedLead } from "@/lib/b2b/qualify";
 
 export const runtime = "nodejs";
 // Заявки нельзя кэшировать / пре-рендерить.
@@ -162,6 +162,7 @@ function sourceName(source: unknown): string {
   if (s === "quiz") return "Квиз";
   if (s === "b2b") return "B2B-лендинг";
   if (s === "b2b-landing") return "B2B-лендинг";
+  if (s === "site") return "Сайт: форма заявки";
   if (s === "b2b-quiz") return "B2B-квиз";
   if (s === "b2b-call") return "B2B-квиз со звонком";
   if (s === "b2b-guide") return "B2B-гайд";
@@ -195,7 +196,7 @@ function notifyNewLead(data: LeadBody, qualified: boolean, crm: CrmStatus): Prom
       "БИН/ИНН": str(data.bin),
       Теги: str(data.tags),
       "Слот звонка": str(data.slot),
-      Квалифицирован: source.startsWith("b2b-") ? (qualified ? "Да" : "Нет") : "",
+      Квалифицирован: isB2BSource(source) ? (qualified ? "Да" : "Нет") : "",
       utm_source: utm.utm_source,
       utm_medium: utm.utm_medium,
       utm_campaign: utm.utm_campaign,

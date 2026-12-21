@@ -1,0 +1,65 @@
+{
+  "slug": "supplier-documents-coa-gmp",
+  "category": "sourcing",
+  "date": "2026-12-21",
+  "ru": {
+    "title": "Документы поставщика БАДов: CoA, GMP, сертификат свободной продажи",
+    "description": "Какие документы запросить у поставщика БАДов из США и ЕС: CoA на партию, подтверждение GMP, CFS, сертификат происхождения. Кто выдаёт и что проверить.",
+    "summary": [
+      "Сертификат анализа (CoA) выдаётся на конкретную партию: номер партии в нём должен совпадать с маркировкой и упаковочным листом.",
+      "FDA не выдаёт сертификаты GMP: «GMP-сертификат» американской фабрики обычно означает сторонний аудит, например по стандарту NSF/ANSI 455-2.",
+      "Сертификат свободной продажи на БАДы в США выдаёт FDA бесплатно, но он не означает, что FDA признало продукт полностью соответствующим закону.",
+      "Сертификаты происхождения выдают торгово-промышленные палаты; страна происхождения может не совпадать со страной бренда или склада.",
+      "Перечень документов для СГР в ЕАЭС или регистрации в ОАЭ и требования к их заверению уточняйте у регулятора до заказа."
+    ],
+    "faq": [
+      {
+        "q": "Выдаёт ли FDA сертификат GMP американскому производителю БАДов?",
+        "a": "Нет. FDA проверяет соблюдение правил cGMP (21 CFR Part 111) на инспекциях, но документ о соответствии не выдаёт и такие сертификаты не заверяет. Сертификаты GMP американских фабрик выдают сторонние органы сертификации."
+      },
+      {
+        "q": "Сколько стоит сертификат свободной продажи FDA для БАДов?",
+        "a": "FDA выдаёт Certificate of Free Sale на БАДы, лечебное питание и продукты специального диетического назначения без платы. Заявку подают онлайн, обычно её рассматривают за несколько дней."
+      },
+      {
+        "q": "Чем CoA отличается от сертификата GMP?",
+        "a": "CoA содержит результаты анализа конкретной партии продукта. Сертификат GMP относится к производственной площадке и подтверждает, что производство и контроль качества организованы по стандарту. Один документ не заменяет другой."
+      },
+      {
+        "q": "Что делать, если номер партии в CoA не совпадает с номером на упаковке?",
+        "a": "Такой CoA не подтверждает качество полученного товара. Запросите у поставщика сертификат на фактическую партию и отложите приёмку, пока документы не будут сверены."
+      },
+      {
+        "q": "Можно ли использовать CFS, выданный не FDA, а органом штата США?",
+        "a": "FDA указывает, что такие сертификаты могут выдавать органы штатов и местные органы, а также отраслевые ассоциации. Примет ли такой документ регулятор вашей страны, нужно уточнить у него заранее."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "21 CFR 111.75 — What must you do to determine whether specifications are met? (eCFR, U.S. Government)",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-111/subpart-E/section-111.75"
+    },
+    {
+      "title": "Food Export Certificates — U.S. Food and Drug Administration (FDA)",
+      "url": "https://www.fda.gov/food/exporting-food-products-united-states/food-export-certificates"
+    },
+    {
+      "title": "Export Certification FAQs — U.S. Food and Drug Administration (FDA)",
+      "url": "https://www.fda.gov/food/food-export-certificates/export-certification-faqs"
+    },
+    {
+      "title": "NSF/ANSI 455-2: Dietary Supplements GMP Certification — NSF",
+      "url": "https://www.nsf.org/knowledge-library/nsf-ansi-455-2-dietary-supplements"
+    },
+    {
+      "title": "Food Supplements – Legislative Requirements — Food Safety Authority of Ireland (FSAI)",
+      "url": "https://www.fsai.ie/getmedia/423fabe9-1f36-4fef-bbd4-bd142799758b/food-supplements-legislative-requirements.pdf?ext=.pdf"
+    },
+    {
+      "title": "Certificates of origin — International Chamber of Commerce (ICC)",
+      "url": "https://iccwbo.org/business-solutions/certificates-of-origin/"
+    }
+  ],
+  "related": ["choose-wholesale-supplier", "eaeu-sgr-supplements", "supplement-registration-uae"]
+}

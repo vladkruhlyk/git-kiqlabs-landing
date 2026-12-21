@@ -226,6 +226,112 @@
     filter: drop-shadow(0 6px 5px rgba(71, 103, 136, 0.22));
   }
 
+  /* Длинные тексты (статьи, политика): 18px, межстрочный 1.7, ширина ~70 знаков. */
+  .b2b .site-prose {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--color-ink-navy);
+  }
+  .b2b .site-prose > * + *,
+  .b2b .site-prose section > * + * {
+    margin-top: 1.1em;
+  }
+  .b2b .site-prose h2 {
+    margin-top: 2.2em;
+    font-size: 28px;
+    line-height: 1.25;
+    font-weight: 700;
+    scroll-margin-top: 96px;
+  }
+  .b2b .site-prose h3 {
+    margin-top: 1.8em;
+    font-size: 22px;
+    line-height: 1.35;
+    font-weight: 600;
+  }
+  .b2b .site-prose h2 + *,
+  .b2b .site-prose h3 + * {
+    margin-top: 0.6em;
+  }
+  .b2b .site-prose > section:first-child > h2,
+  .b2b .site-prose > h2:first-child {
+    margin-top: 0;
+  }
+  .b2b .site-prose a {
+    color: var(--color-signal-blue);
+    text-decoration: underline;
+    text-decoration-color: var(--color-hairline);
+    text-underline-offset: 3px;
+  }
+  .b2b .site-prose a:hover {
+    text-decoration-color: currentColor;
+  }
+  .b2b .site-prose strong {
+    font-weight: 700;
+  }
+  .b2b .site-prose ul,
+  .b2b .site-prose ol {
+    padding-left: 1.4em;
+  }
+  .b2b .site-prose ul {
+    list-style: disc;
+  }
+  .b2b .site-prose ol {
+    list-style: decimal;
+  }
+  .b2b .site-prose li + li {
+    margin-top: 0.45em;
+  }
+  .b2b .site-prose li::marker {
+    color: var(--color-signal-blue);
+  }
+  .b2b .site-prose blockquote {
+    border-left: 3px solid var(--color-signal-blue);
+    background: var(--color-pebble);
+    border-radius: 0 12px 12px 0;
+    padding: 16px 20px;
+    color: var(--color-ink-navy);
+  }
+  .b2b .site-prose hr {
+    border: 0;
+    border-top: 1px solid var(--color-hairline);
+    margin: 2.4em 0;
+  }
+  .b2b .site-prose code {
+    font-size: 0.9em;
+    background: var(--color-pebble);
+    border-radius: 4px;
+    padding: 0.1em 0.35em;
+  }
+  /* Таблицы прокручиваются по горизонтали на мобиле, а не ломают страницу. */
+  .b2b .site-prose .prose-table {
+    overflow-x: auto;
+    border: 1px solid var(--color-hairline);
+    border-radius: 16px;
+    background: var(--color-paper);
+  }
+  .b2b .site-prose table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .b2b .site-prose th,
+  .b2b .site-prose td {
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+  .b2b .site-prose th {
+    background: var(--color-pebble);
+    font-weight: 600;
+  }
+  .b2b .site-prose tr:last-child td {
+    border-bottom: 0;
+  }
+
   /* Elevation из DESIGN.md */
   .b2b .b2b-shadow-card {
     box-shadow: var(--shadow-sm);

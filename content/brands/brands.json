@@ -1,0 +1,551 @@
+[
+  {
+    "slug": "now-foods",
+    "name": "NOW Foods",
+    "country": {
+      "ru": "США",
+      "en": "USA"
+    },
+    "hq": {
+      "ru": "Блумингдейл, Иллинойс",
+      "en": "Bloomingdale, Illinois"
+    },
+    "founded": 1968,
+    "parent": null,
+    "website": "https://www.nowfoods.com",
+    "categories": {
+      "ru": [
+        "Витамины и минералы",
+        "Травы и экстракты",
+        "Аминокислоты",
+        "Спортивное питание",
+        "Эфирные масла",
+        "Натуральные продукты питания"
+      ],
+      "en": [
+        "Vitamins & minerals",
+        "Herbs & extracts",
+        "Amino acids",
+        "Sports nutrition",
+        "Essential oils",
+        "Natural foods"
+      ]
+    },
+    "description": {
+      "ru": "NOW Foods — американский производитель натуральных продуктов и пищевых добавок, основанный в 1968 году Элвудом Ричардом. Штаб-квартира и производственная площадка компании находятся в Блумингдейле (Иллинойс), а сама компания по-прежнему принадлежит семье Ричард и сотрудникам. Ассортимент насчитывает более 1400 позиций: витамины и минералы, травы и растительные экстракты, аминокислоты, спортивное питание, эфирные масла, натуральные продукты питания и средства ухода. Для ритейла главный аргумент — ширина матрицы: под одним брендом можно собрать базовую полку витаминов и добавок, а также спортивные и смежные категории, что упрощает планирование ассортимента и дозаказы.",
+      "en": "NOW Foods is a US manufacturer of natural products and dietary supplements, founded in 1968 by Elwood Richard. The company is headquartered in Bloomingdale, Illinois, where it also operates a manufacturing facility, and it remains owned by the Richard family and its employees. The range covers more than 1,400 products: vitamins and minerals, herbs and botanical extracts, amino acids, sports nutrition, essential oils, natural foods and personal care. For retailers, the main argument is breadth: a single brand can cover a core vitamin and supplement shelf together with sports and adjacent categories, which simplifies assortment planning and reordering."
+    },
+    "sources": [
+      {
+        "title": "NOW Foods — A Legacy of Family & Employee Ownership",
+        "url": "https://www.nowfoods.com/about-now/legacy-family-employee-ownership"
+      },
+      {
+        "title": "NOW Foods — History of Family Ownership (Bloomingdale HQ)",
+        "url": "https://www.nowfoods.com/about-now/history-family-ownership"
+      },
+      {
+        "title": "NOW Foods — More About Elwood Richard",
+        "url": "https://www.nowfoods.com/about-now/leadership/more-about-elwood-richard"
+      },
+      {
+        "title": "NIH Dietary Supplement Label Database — NOW Foods label (Bloomingdale, IL)",
+        "url": "https://dsld.od.nih.gov/label/335254"
+      }
+    ]
+  },
+  {
+    "slug": "solgar",
+    "name": "Solgar",
+    "country": {
+      "ru": "США",
+      "en": "USA"
+    },
+    "hq": {
+      "ru": "Леония, Нью-Джерси",
+      "en": "Leonia, New Jersey"
+    },
+    "founded": 1947,
+    "parent": {
+      "ru": "Nestlé Health Science",
+      "en": "Nestlé Health Science"
+    },
+    "website": "https://www.solgar.com",
+    "categories": {
+      "ru": [
+        "Витамины и минералы",
+        "Омега-3",
+        "Аминокислоты",
+        "Антиоксиданты",
+        "Травы и экстракты",
+        "Коллаген"
+      ],
+      "en": [
+        "Vitamins & minerals",
+        "Omega-3",
+        "Amino acids",
+        "Antioxidants",
+        "Herbs & extracts",
+        "Collagen"
+      ]
+    },
+    "description": {
+      "ru": "Solgar — американский бренд пищевых добавок, который ведёт историю с 1947 года: компанию основали два фармацевта и врач. Сегодня Solgar входит в портфель Nestlé Health Science, компания Solgar, Inc. базируется в Леонии (Нью-Джерси). Портфель насчитывает более 300 продуктов в узнаваемой золотой этикетке и представлен более чем в 60 странах: витамины и минералы, омега-3, аминокислоты, антиоксиданты, коэнзим Q10, коллаген и растительные экстракты. Бренд делает акцент на производстве небольшими партиями; в линейке много вегетарианских, кошерных и безглютеновых позиций. Для ритейла Solgar — премиальный бренд с долгой историей, который закрывает основные категории добавок.",
+      "en": "Solgar is a US dietary supplement brand with a history dating back to 1947, when it was founded by two pharmacists and a physician. Today Solgar is part of the Nestlé Health Science portfolio, and Solgar, Inc. is based in Leonia, New Jersey. The portfolio includes more than 300 products under the recognisable gold label, distributed in over 60 countries: vitamins and minerals, omega-3, amino acids, antioxidants, CoQ10, collagen and botanical extracts. The brand emphasises small-batch production, and many products are vegetarian, kosher or gluten-free. For retailers, Solgar is a premium brand with a long track record that covers the core supplement categories."
+    },
+    "sources": [
+      {
+        "title": "Solgar UK — About Solgar (since 1947, 300+ products, 60+ countries)",
+        "url": "https://solgar.co.uk/pages/about-solgar"
+      },
+      {
+        "title": "Solgar — 75 Years as the Gold Standard in Vitamins",
+        "url": "https://www.solgar.com/blog/lifestyle/75-year-anniversary"
+      },
+      {
+        "title": "Nestlé Health Science — Brands",
+        "url": "https://www.nestlehealthscience.com/brands"
+      },
+      {
+        "title": "Food Dive — Nestlé to sell mainstream VMS business; keeps Solgar and Pure Encapsulations (Sept 2026)",
+        "url": "https://www.fooddive.com/news/nestle-sell-mainstream-vitamins-minerals-supplements-business-to-private-equity/829321/"
+      },
+      {
+        "title": "NIH Dietary Supplement Label Database — Solgar label (Leonia, NJ)",
+        "url": "https://dsld.od.nih.gov/label/304564"
+      }
+    ]
+  },
+  {
+    "slug": "optimum-nutrition",
+    "name": "Optimum Nutrition",
+    "country": {
+      "ru": "США",
+      "en": "USA"
+    },
+    "hq": {
+      "ru": "Даунерс-Гроув, Иллинойс",
+      "en": "Downers Grove, Illinois"
+    },
+    "founded": 1986,
+    "parent": {
+      "ru": "Glanbia plc",
+      "en": "Glanbia plc"
+    },
+    "website": "https://www.optimumnutrition.com",
+    "categories": {
+      "ru": [
+        "Протеин",
+        "Гейнеры",
+        "Аминокислоты",
+        "Креатин",
+        "Предтренировочные комплексы"
+      ],
+      "en": [
+        "Protein",
+        "Mass gainers",
+        "Amino acids",
+        "Creatine",
+        "Pre-workout"
+      ]
+    },
+    "description": {
+      "ru": "Optimum Nutrition (ON) — американский бренд спортивного питания, основанный в 1986 году братьями Тони и Майком Костелло. С 2008 года бренд принадлежит ирландской группе Glanbia; американский офис находится в Даунерс-Гроув (Иллинойс). Флагманская линейка — Gold Standard: сывороточный протеин 100% Whey, изолят, казеин и предтренировочный комплекс. Также в ассортименте гейнер Serious Mass, аминокислотные комплексы Amino Energy, BCAA, глютамин и креатин. По данным бренда, продукция представлена более чем в 100 странах. Для магазинов спортивного питания ON позволяет закрыть основные позиции полки — протеин, гейнер, аминокислоты и креатин — в рамках одного бренда.",
+      "en": "Optimum Nutrition (ON) is a US sports nutrition brand founded in 1986 by brothers Tony and Mike Costello. Since 2008 it has been owned by the Irish group Glanbia, and its US office is in Downers Grove, Illinois. The flagship Gold Standard range includes 100% Whey, isolate, casein and a pre-workout. The portfolio also covers the Serious Mass gainer, Amino Energy amino acid formulas, BCAA, glutamine and creatine. According to the brand, its products are sold in more than 100 countries. For sports nutrition stores, ON makes it possible to cover the core shelf positions — protein, gainers, amino acids and creatine — with a single brand."
+    },
+    "sources": [
+      {
+        "title": "Optimum Nutrition — About Us (founded 1986, Glanbia)",
+        "url": "https://www.optimumnutrition.com/en-us/pages/about-us"
+      },
+      {
+        "title": "Wikipedia — Glanbia (2008 acquisition of Optimum Nutrition)",
+        "url": "https://en.wikipedia.org/wiki/Glanbia"
+      },
+      {
+        "title": "NutraIngredients — Glanbia expands into US supplements market (2008)",
+        "url": "https://www.nutraingredients.com/Article/2008/08/25/Glanbia-expands-into-US-supplements-market/"
+      },
+      {
+        "title": "NIH Dietary Supplement Label Database — ON label (Glanbia Performance Nutrition, Downers Grove, IL)",
+        "url": "https://dsld.od.nih.gov/label/331911"
+      }
+    ]
+  },
+  {
+    "slug": "life-extension",
+    "name": "Life Extension",
+    "country": {
+      "ru": "США",
+      "en": "USA"
+    },
+    "hq": {
+      "ru": "Форт-Лодердейл, Флорида",
+      "en": "Fort Lauderdale, Florida"
+    },
+    "founded": 1980,
+    "parent": null,
+    "website": "https://www.lifeextension.com",
+    "categories": {
+      "ru": [
+        "Мультивитамины",
+        "Витамины и минералы",
+        "Пробиотики",
+        "Омега-3",
+        "Специализированные формулы"
+      ],
+      "en": [
+        "Multivitamins",
+        "Vitamins & minerals",
+        "Probiotics",
+        "Omega-3",
+        "Specialty formulas"
+      ]
+    },
+    "description": {
+      "ru": "Life Extension — частная американская компания, выпускающая витамины и пищевые добавки с 1980 года. Штаб-квартира находится в Форт-Лодердейле (Флорида), производственно-логистическая площадка — в Нью-Джерси. По данным компании, 99% её добавок производится в США, а производство зарегистрировано по стандарту GMP в NSF International. Ассортимент — около 400 продуктов более чем в 40 категориях: мультивитамины, пробиотики, омега-3, мелатонин и специализированные формулы. Компания также издаёт Life Extension Magazine и выпускает образовательные материалы. Для ритейла Life Extension — бренд с научной подачей и глубокой линейкой специализированных формул для покупателей, которые подбирают добавки осознанно.",
+      "en": "Life Extension is a privately held US company that has been producing vitamins and dietary supplements since 1980. Its headquarters are in Fort Lauderdale, Florida, and it operates a manufacturing and shipping facility in New Jersey. According to the company, 99% of its supplements are made in the USA, and it is GMP-registered with NSF International. The range includes nearly 400 products across more than 40 categories: multivitamins, probiotics, omega-3, melatonin and specialty formulas. The company also publishes Life Extension Magazine and other educational content. For retailers, Life Extension offers a science-oriented brand with a deep line of specialty formulas for informed shoppers."
+    },
+    "sources": [
+      {
+        "title": "Life Extension — About Us (Fast Facts)",
+        "url": "https://www.lifeextension.com/about"
+      }
+    ]
+  },
+  {
+    "slug": "pure-encapsulations",
+    "name": "Pure Encapsulations",
+    "country": {
+      "ru": "США",
+      "en": "USA"
+    },
+    "hq": {
+      "ru": "Садбери, Массачусетс",
+      "en": "Sudbury, Massachusetts"
+    },
+    "founded": 1991,
+    "parent": {
+      "ru": "Nestlé Health Science",
+      "en": "Nestlé Health Science"
+    },
+    "website": "https://www.pureencapsulationspro.com",
+    "categories": {
+      "ru": [
+        "Витамины и минералы",
+        "Пробиотики",
+        "Омега-3",
+        "Аминокислоты",
+        "Травы и экстракты"
+      ],
+      "en": [
+        "Vitamins & minerals",
+        "Probiotics",
+        "Omega-3",
+        "Amino acids",
+        "Herbs & extracts"
+      ]
+    },
+    "description": {
+      "ru": "Pure Encapsulations — американский бренд пищевых добавок, основанный в 1991 году; компания базируется в Садбери (Массачусетс). С 2018 года, после покупки Atrium Innovations, бренд входит в Nestlé Health Science. Специализация — гипоаллергенные формулы: продукты выпускаются без лишних вспомогательных веществ и многих распространённых аллергенов, в том числе без стеарата магния, глютена и искусственных красителей. Ассортимент охватывает витамины и минералы, пробиотики, омега-3, аминокислоты и растительные экстракты. Исторически бренд продаётся через специалистов здравоохранения. Для аптек и ритейла это премиальный сегмент для покупателей, которые внимательно изучают состав продукта.",
+      "en": "Pure Encapsulations is a US dietary supplement brand founded in 1991 and based in Sudbury, Massachusetts. Since 2018, following the acquisition of Atrium Innovations, the brand has been part of Nestlé Health Science. It specialises in hypoallergenic formulas: products are made without unnecessary excipients and many common allergens, including magnesium stearate, gluten and artificial colours. The range covers vitamins and minerals, probiotics, omega-3, amino acids and botanical extracts. Historically, the brand has been sold through healthcare practitioners. For pharmacies and retailers, it serves the premium segment of shoppers who read ingredient labels closely."
+    },
+    "sources": [
+      {
+        "title": "Nestlé Health Science — Brands (Pure Encapsulations)",
+        "url": "https://www.nestlehealthscience.com/brands"
+      },
+      {
+        "title": "Pure Encapsulations — Free-From (hypoallergenic) products",
+        "url": "https://www.pureencapsulationspro.com/free-from-products"
+      },
+      {
+        "title": "Nestlé USA — Nestlé acquires Atrium Innovations",
+        "url": "https://www.nestleusa.com/media/pressreleases/nestle-acquires-atrium-innovations"
+      },
+      {
+        "title": "Food Dive — Nestlé keeps Solgar and Pure Encapsulations (Sept 2026)",
+        "url": "https://www.fooddive.com/news/nestle-sell-mainstream-vitamins-minerals-supplements-business-to-private-equity/829321/"
+      },
+      {
+        "title": "CB Insights — Pure Encapsulations (founded 1991, Sudbury)",
+        "url": "https://www.cbinsights.com/company/pure-encapsulations/"
+      },
+      {
+        "title": "NIH Dietary Supplement Label Database — Pure Encapsulations label (Sudbury, MA)",
+        "url": "https://dsld.od.nih.gov/label/323055"
+      }
+    ]
+  },
+  {
+    "slug": "swanson",
+    "name": "Swanson",
+    "country": {
+      "ru": "США",
+      "en": "USA"
+    },
+    "hq": {
+      "ru": "Фарго, Северная Дакота",
+      "en": "Fargo, North Dakota"
+    },
+    "founded": 1969,
+    "parent": null,
+    "website": "https://www.swansonvitamins.com",
+    "categories": {
+      "ru": [
+        "Витамины и минералы",
+        "Травы и экстракты",
+        "Пробиотики",
+        "Омега-3",
+        "Протеин и фитнес"
+      ],
+      "en": [
+        "Vitamins & minerals",
+        "Herbs & extracts",
+        "Probiotics",
+        "Omega-3",
+        "Protein & fitness"
+      ]
+    },
+    "description": {
+      "ru": "Swanson Health Products — американская компания из Фарго (Северная Дакота), основанная в 1969 году Лиландом Свенсоном. Бизнес начинался с продажи витамина E по почте и вырос в каталожного и онлайн-продавца добавок с собственным брендом Swanson. Под этой маркой выпускаются витамины и минералы, травы и растительные экстракты, пробиотики, омега-3, а также протеин и продукты для фитнеса. С 2010 года компания имеет сертификацию NSF. С момента основания Swanson декларирует принцип качественных добавок по доступным ценам. Для ритейла это бренд доступного ценового сегмента с широкой матрицей базовых позиций, удобный для закрытия ежедневной витаминной полки.",
+      "en": "Swanson Health Products is a US company from Fargo, North Dakota, founded in 1969 by Leland Swanson. The business started by selling vitamin E by mail and grew into a catalogue and online supplement retailer with its own Swanson brand. The Swanson label covers vitamins and minerals, herbs and botanical extracts, probiotics, omega-3, as well as protein and fitness products. The company has been NSF certified since 2010. Since its founding, Swanson has stated a commitment to quality supplements at affordable prices. For retailers, it is a value-segment brand with a wide range of core items, well suited to stocking an everyday vitamin shelf."
+    },
+    "sources": [
+      {
+        "title": "Swanson — About Us: A History of Swanson Health Products",
+        "url": "https://www.swansonvitamins.com/pages/about-swanson"
+      },
+      {
+        "title": "Wikipedia — Swanson Health Products",
+        "url": "https://en.wikipedia.org/wiki/Swanson_Health_Products"
+      },
+      {
+        "title": "Business Wire — Swander Pace Capital Acquires Swanson Health Products (2016)",
+        "url": "https://www.businesswire.com/news/home/20160125005260/en/Swander-Pace-Capital-Acquires-Swanson-Health-Products"
+      },
+      {
+        "title": "NIH Dietary Supplement Label Database — Swanson label (Fargo, ND)",
+        "url": "https://dsld.od.nih.gov/label/337748"
+      }
+    ]
+  },
+  {
+    "slug": "bsn",
+    "name": "BSN",
+    "country": {
+      "ru": "США",
+      "en": "USA"
+    },
+    "hq": {
+      "ru": "Даунерс-Гроув, Иллинойс",
+      "en": "Downers Grove, Illinois"
+    },
+    "founded": 2001,
+    "parent": {
+      "ru": "Glanbia plc",
+      "en": "Glanbia plc"
+    },
+    "website": "https://www.gobsn.com",
+    "categories": {
+      "ru": [
+        "Протеин",
+        "Гейнеры",
+        "Предтренировочные комплексы",
+        "Аминокислоты",
+        "Креатин"
+      ],
+      "en": [
+        "Protein",
+        "Mass gainers",
+        "Pre-workout",
+        "Amino acids",
+        "Creatine"
+      ]
+    },
+    "description": {
+      "ru": "BSN (Bio-Engineered Supplements and Nutrition) — американский бренд спортивного питания, основанный в 2001 году в Бока-Ратоне (Флорида). В 2011 году его приобрела ирландская группа Glanbia, и сейчас BSN входит в её подразделение Performance Nutrition; американский офис бренда находится в Даунерс-Гроув (Иллинойс). Ключевые линейки: протеины SYNTHA-6 (включая Isolate и Edge), гейнеры TRUE-MASS, предтренировочные комплексы N.O.-XPLODE, аминокислоты AMINOx, а также креатин. Основной фокус бренда — протеиновые смеси и предтренировочные продукты. Для магазинов спортивного питания BSN добавляет отдельные брендовые линейки в сегментах протеина, гейнеров и предтренировочных продуктов.",
+      "en": "BSN (Bio-Engineered Supplements and Nutrition) is a US sports nutrition brand founded in 2001 in Boca Raton, Florida. In 2011 it was acquired by the Irish group Glanbia, and BSN is now part of Glanbia's Performance Nutrition division, with its US office in Downers Grove, Illinois. Key lines include SYNTHA-6 protein (including Isolate and Edge), TRUE-MASS gainers, N.O.-XPLODE pre-workouts, AMINOx amino acids and creatine. The brand's main focus is protein blends and pre-workout products. For sports nutrition stores, BSN adds separate branded lines in the protein, gainer and pre-workout segments."
+    },
+    "sources": [
+      {
+        "title": "BSN — official site (product lines)",
+        "url": "https://www.gobsn.com/"
+      },
+      {
+        "title": "BSN — Privacy Policy (Bio-Engineered Supplements and Nutrition, Inc., Downers Grove, IL)",
+        "url": "https://www.gobsn.com/pages/privacy-policy"
+      },
+      {
+        "title": "Natural Products Insider — Glanbia Acquires BSN in $144M Deal (Boca Raton, founded 2001)",
+        "url": "https://naturalproductsinsider.com/sports-nutrition/glanbia-acquires-bsn-144m-deal"
+      },
+      {
+        "title": "NutraIngredients — Glanbia bulks up consumer presence with $144m sports supplements acquisition (2011)",
+        "url": "https://www.nutraingredients.com/Article/2011/01/19/Glanbia-bulks-up-consumer-presence-with-144m-sports-supplements-acquisition/"
+      },
+      {
+        "title": "Glanbia Annual Report 2025 (BSN listed among Performance Nutrition brands)",
+        "url": "https://www.glanbia.com/sites/glanbia-plc/files/glanbia/investors/annual-report/2026/Glanbia-Annual-Report-2025.pdf"
+      },
+      {
+        "title": "NIH Dietary Supplement Label Database — BSN label (Downers Grove, IL)",
+        "url": "https://dsld.od.nih.gov/label/335893"
+      }
+    ]
+  },
+  {
+    "slug": "dymatize",
+    "name": "Dymatize",
+    "country": {
+      "ru": "США",
+      "en": "USA"
+    },
+    "hq": null,
+    "founded": 1994,
+    "parent": {
+      "ru": "BellRing Brands, Inc.",
+      "en": "BellRing Brands, Inc."
+    },
+    "website": "https://www.dymatize.com",
+    "categories": {
+      "ru": [
+        "Сывороточный протеин",
+        "Казеин",
+        "Гейнеры",
+        "Креатин",
+        "Предтренировочные комплексы"
+      ],
+      "en": [
+        "Whey protein",
+        "Casein",
+        "Mass gainers",
+        "Creatine",
+        "Pre-workout"
+      ]
+    },
+    "description": {
+      "ru": "Dymatize — американский бренд спортивного питания, основанный в 1994 году; исторически связан с районом Далласа (Техас). В 2014 году бренд приобрела Post Holdings, а сейчас он входит в BellRing Brands — публичную компанию (NYSE: BRBR), которой также принадлежит Premier Protein. Флагман — гидролизованный изолят сывороточного протеина ISO100; в линейке также Elite 100% Whey, Elite Casein, гейнер Super Mass Gainer, креатин моногидрат и предтренировочный комплекс Energyze. По данным BellRing, основную часть продаж Dymatize дают протеиновые порошки. В линейке есть лицензионные вкусы, созданные с Dunkin' и Baskin-Robbins. Для ритейла Dymatize — протеиновый бренд с акцентом на изоляты.",
+      "en": "Dymatize is a US sports nutrition brand founded in 1994 and historically based in the Dallas area of Texas. It was acquired by Post Holdings in 2014 and is now part of BellRing Brands, a public company (NYSE: BRBR) that also owns Premier Protein. The flagship is ISO100, a hydrolyzed whey protein isolate; the range also includes Elite 100% Whey, Elite Casein, Super Mass Gainer, creatine monohydrate and the Energyze pre-workout. According to BellRing, protein powders generate the majority of Dymatize sales. The range includes licensed flavours created with Dunkin' and Baskin-Robbins. For retailers, Dymatize is a protein-led brand with a focus on isolates."
+    },
+    "sources": [
+      {
+        "title": "BellRing Brands Form 10-K FY2021 (Dymatize founded 1994; acquired by Post in FY2014)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1772016/000177201621000118/brbr-20210930.htm"
+      },
+      {
+        "title": "BellRing Brands Form 10-K FY2026 (brand overview; offices in Dallas, Texas)",
+        "url": "https://www.sec.gov/Archives/edgar/data/0001772016/000177201626000027/brbr-20260930.htm"
+      },
+      {
+        "title": "BellRing Brands Form 10-K FY2019 (Dymatize facility in Farmers Branch, Texas)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1772016/000177201619000038/brbrfy201910k.htm"
+      },
+      {
+        "title": "Dymatize — official site (product lines)",
+        "url": "https://www.dymatize.com/"
+      },
+      {
+        "title": "CB Insights — Dymatize Enterprises (Dallas, Texas)",
+        "url": "https://www.cbinsights.com/company/dymatize-enterprises"
+      }
+    ]
+  },
+  {
+    "slug": "myprotein",
+    "name": "Myprotein",
+    "country": {
+      "ru": "Великобритания",
+      "en": "United Kingdom"
+    },
+    "hq": {
+      "ru": "Манчестер",
+      "en": "Manchester"
+    },
+    "founded": 2004,
+    "parent": {
+      "ru": "THG plc",
+      "en": "THG plc"
+    },
+    "website": "https://www.myprotein.com",
+    "categories": {
+      "ru": [
+        "Протеин",
+        "Креатин",
+        "Предтренировочные комплексы",
+        "Аминокислоты",
+        "Витамины и минералы",
+        "Протеиновые батончики и снеки"
+      ],
+      "en": [
+        "Protein",
+        "Creatine",
+        "Pre-workout",
+        "Amino acids",
+        "Vitamins & minerals",
+        "Protein bars & snacks"
+      ]
+    },
+    "description": {
+      "ru": "Myprotein — британский бренд спортивного питания, основанный в 2004 году. С 2011 года он входит в группу THG (The Hut Group), команда бренда работает в Манчестере. Помимо основного бренда, семейство включает Myvitamins, Myvegan и линию одежды MP Activewear. Ассортимент: сывороточный протеин (в том числе линейка Impact), изоляты, прозрачный протеин Clear, казеин, растительный протеин, креатин, предтренировочные комплексы, аминокислоты BCAA и EAA, протеиновые батончики и снеки. Часть продуктов проходит программу тестирования Informed Choice / Informed Protein. Для ритейла Myprotein — широкая линейка форматов и вкусов: порошки, таблетки, гели, напитки и снеки.",
+      "en": "Myprotein is a British sports nutrition brand founded in 2004. Since 2011 it has been part of THG (The Hut Group), and the brand team is based in Manchester. Beyond the core brand, the family includes Myvitamins, Myvegan and the MP Activewear clothing line. The range covers whey protein (including the Impact line), isolates, Clear protein, casein, plant protein, creatine, pre-workouts, BCAA and EAA amino acids, as well as protein bars and snacks. Some products are tested under the Informed Choice / Informed Protein programmes. For retailers, Myprotein offers a wide choice of formats and flavours: powders, tablets, gels, drinks and snacks."
+    },
+    "sources": [
+      {
+        "title": "Myprotein — About Us (since 2004, THG since 2011, Manchester)",
+        "url": "https://www.myprotein.com/about-us.list"
+      },
+      {
+        "title": "Wikipedia — Myprotein",
+        "url": "https://en.wikipedia.org/wiki/Myprotein"
+      }
+    ]
+  },
+  {
+    "slug": "ostrovit",
+    "name": "OstroVit",
+    "country": {
+      "ru": "Польша",
+      "en": "Poland"
+    },
+    "hq": {
+      "ru": "Замбрув, Подляское воеводство",
+      "en": "Zambrów, Podlaskie"
+    },
+    "founded": null,
+    "parent": null,
+    "website": "https://ostrovit.com",
+    "categories": {
+      "ru": [
+        "Витамины и минералы",
+        "Протеин",
+        "Креатин",
+        "Аминокислоты",
+        "Предтренировочные комплексы",
+        "Функциональные продукты"
+      ],
+      "en": [
+        "Vitamins & minerals",
+        "Protein",
+        "Creatine",
+        "Amino acids",
+        "Pre-workout",
+        "Functional foods"
+      ]
+    },
+    "description": {
+      "ru": "OstroVit — польский семейный производитель пищевых добавок, функциональных продуктов и спортивного питания из Замбрува. История компании начинается в 2006 году, когда основатель Роберт Шулборский начал продавать спортивное питание под названием Fitness Trading; сегодня это OstroVit Sp. z o.o. с собственным производством в Польше. Ассортимент: витамины и минералы, адаптогены, протеин, креатин, аминокислоты, предтренировочные комплексы, а также снеки и ореховые пасты. Компания заявляет системы качества HACCP, ISO 22000:2018 и GMP, а её омега-3 имеет сертификат IFOS. По данным компании, продукция поставляется более чем на 70 зарубежных рынков. Для ритейла OstroVit — европейский бренд с широкой матрицей и собственным производством.",
+      "en": "OstroVit is a Polish family-owned manufacturer of dietary supplements, functional foods and sports nutrition based in Zambrów. The company's story began in 2006, when founder Robert Szulborski started selling sports nutrition under the name Fitness Trading; today it is OstroVit Sp. z o.o., with its own production facilities in Poland. The range covers vitamins and minerals, adaptogens, protein, creatine, amino acids, pre-workouts, snacks and nut butters. The company reports HACCP, ISO 22000:2018 and GMP quality systems, and its omega-3 holds an IFOS certificate. According to the company, its products reach more than 70 international markets. For retailers, it is a European brand with a broad range and in-house production."
+    },
+    "sources": [
+      {
+        "title": "OstroVit — About Us (history since 2006, Zambrów, certifications)",
+        "url": "https://ostrovit.com/en/about/about-us-558.html"
+      },
+      {
+        "title": "OstroVit — Store info (OstroVit Sp. z o.o., Sitarska 16, Zambrów)",
+        "url": "https://ostrovit.com/en/about/store-info-69.html"
+      }
+    ]
+  }
+]

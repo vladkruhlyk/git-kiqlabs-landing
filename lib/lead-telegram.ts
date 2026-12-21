@@ -7,6 +7,7 @@
 import { escapeHtml } from "@/lib/notify";
 import { COUNTRY_LIST, OTHER_FLAG } from "@/lib/b2b/countries";
 import { TAG_LOW_VOLUME } from "@/lib/b2b/constants";
+import { isB2BSource } from "@/lib/b2b/qualify";
 
 const LINE = "━━━━━━━━━━━━━━━━";
 /** Лимит Telegram — 4096 символов; длинный комментарий обрезаем заранее. */
@@ -14,6 +15,7 @@ const MAX_COMMENT = 1200;
 
 const SOURCE_ICONS: Record<string, string> = {
   "b2b-landing": "🌐",
+  site: "🏢",
   "b2b-quiz": "🧩",
   "b2b-call": "📞",
   "b2b-guide": "📘",
@@ -110,7 +112,7 @@ function blocks(...groups: string[][]): string {
 }
 
 export function buildLeadTelegramText(d: LeadTelegramInput, tz: string): string {
-  const b2b = d.source.startsWith("b2b-");
+  const b2b = isB2BSource(d.source);
   const low = d.tags.split(",").map((t) => t.trim()).includes(TAG_LOW_VOLUME);
 
   // Шапка: по эмодзи сразу видно, горячий ли лид.

@@ -1,0 +1,148 @@
+import type { Lang } from "../config";
+import type { QA } from "./types";
+
+export const HOME = {
+  ru: {
+    metaTitle: "KIQ Labs Global — дистрибьютор витаминов, БАДов и спортпита из США и ЕС",
+    metaDescription:
+      "Оптовые поставки витаминов, БАДов и спортивного питания 29+ брендов из США и Европы напрямую от производителей. Казахстан, Узбекистан, Кавказ, Монголия, ОАЭ. Только для бизнеса.",
+    kicker: "Международный B2B-дистрибьютор",
+    title: "Витамины, БАДы и спортивное питание из США и Европы — оптом для бизнеса",
+    lead: "KIQ Labs Global закупает продукцию 29+ брендов напрямую у производителей и поставляет её дистрибьюторам, аптечным сетям и интернет-магазинам в Центральной Азии, на Кавказе, в Монголии и ОАЭ.",
+    ctaPrimary: "Получить оптовый прайс",
+    ctaSecondary: "О компании",
+    brandsCaption: "29+ брендов с прямыми контрактами",
+    stats: [
+      { value: "29+", label: "брендов из США и ЕС" },
+      { value: "9", label: "стран поставок" },
+      { value: "14–28 дней", label: "отгрузка с момента оплаты" },
+      { value: "до −35%", label: "к закупке через трейдеров" },
+    ],
+    servicesTitle: "Что мы делаем",
+    servicesLead: "Три направления — от оптовой поставки до представительства бренда на новом рынке.",
+    clientsTitle: "С кем работаем",
+    clientsLead: "Только юридические лица. Розничные заказы не принимаем.",
+    marketsTitle: "Рынки поставок",
+    marketsLead: "Девять стран в фокусе. Офисы в Чикаго, Варшаве и Дубае, склады в США и ЕС.",
+    allMarkets: "Все рынки",
+    processTitle: "Как устроена поставка",
+    process: [
+      { title: "Заявка", body: "Список SKU или категорий, объём и страна поставки." },
+      { title: "Прайс за 1 рабочий день", body: "Цены по вашим позициям и расчёт логистики." },
+      { title: "Заказ", body: "Фиксируем цены, объём и сроки отгрузки." },
+      { title: "Отгрузка 14–28 дней", body: "С момента оплаты, со складов в США и ЕС." },
+    ],
+    brandsTitle: "Бренды в портфеле",
+    brandsLead: "NOW Foods, Solgar, Optimum Nutrition и другие — витамины, клинические БАДы и спортивное питание в одном прайсе.",
+    allBrands: "Все бренды",
+    insightsTitle: "Статьи для закупщиков",
+    insightsLead: "Ввоз и регистрация, выбор поставщика, экономика импорта.",
+    faqTitle: "Частые вопросы",
+    faq: [
+      { q: "Кто может закупать у KIQ Labs Global?", a: "Только юридические лица: дистрибьюторы, аптечные сети, интернет-магазины и селлеры маркетплейсов. Розничные заказы мы не принимаем." },
+      { q: "Какой минимальный заказ?", a: "$5 000 на один бренд. Внутри бренда позиции можно сочетать." },
+      { q: "Сколько идёт поставка?", a: "14–28 дней с момента оплаты. Отгружаем со складов в США и ЕС." },
+      { q: "В какой валюте оплата?", a: "В долларах США, а также в тенге и сумах по договорённости." },
+      { q: "Как получить прайс?", a: "Оставьте заявку со списком SKU или категорий — пришлём прайс за 1 рабочий день." },
+    ] satisfies QA[],
+  },
+  en: {
+    metaTitle: "KIQ Labs Global — distributor of US & EU vitamins, supplements and sports nutrition",
+    metaDescription:
+      "Wholesale vitamins, supplements and sports nutrition from 29+ US and European brands, direct from manufacturers. Kazakhstan, Uzbekistan, the Caucasus, Mongolia, the UAE. Businesses only.",
+    kicker: "International B2B distributor",
+    title: "Vitamins, supplements and sports nutrition from the US and Europe — wholesale for business",
+    lead: "KIQ Labs Global buys 29+ brands directly from manufacturers and supplies distributors, pharmacy chains and online stores in Central Asia, the Caucasus, Mongolia and the UAE.",
+    ctaPrimary: "Get a wholesale price list",
+    ctaSecondary: "About us",
+    brandsCaption: "29+ brands under direct contracts",
+    stats: [
+      { value: "29+", label: "US and EU brands" },
+      { value: "9", label: "supply countries" },
+      { value: "14–28 days", label: "shipping from payment" },
+      { value: "up to −35%", label: "vs buying via traders" },
+    ],
+    servicesTitle: "What we do",
+    servicesLead: "Three lines of work — from wholesale supply to representing a brand in a new market.",
+    clientsTitle: "Who we work with",
+    clientsLead: "Companies only. No retail orders.",
+    marketsTitle: "Supply markets",
+    marketsLead: "Nine focus countries. Offices in Chicago, Warsaw and Dubai; warehouses in the US and EU.",
+    allMarkets: "All markets",
+    processTitle: "How supply works",
+    process: [
+      { title: "Request", body: "Your SKU list or categories, volume and destination country." },
+      { title: "Price list in 1 business day", body: "Prices for your items plus a logistics estimate." },
+      { title: "Order", body: "We fix prices, volume and shipping dates." },
+      { title: "Shipping in 14–28 days", body: "From payment, from our US and EU warehouses." },
+    ],
+    brandsTitle: "Brands in our portfolio",
+    brandsLead: "NOW Foods, Solgar, Optimum Nutrition and more — vitamins, clinical supplements and sports nutrition in one price list.",
+    allBrands: "All brands",
+    insightsTitle: "Insights for buyers",
+    insightsLead: "Import and registration, choosing a supplier, import economics.",
+    faqTitle: "FAQ",
+    faq: [
+      { q: "Who can buy from KIQ Labs Global?", a: "Companies only: distributors, pharmacy chains, online stores and marketplace sellers. We don't take retail orders." },
+      { q: "What is the minimum order?", a: "$5,000 per brand. You can combine items within a brand." },
+      { q: "How long does delivery take?", a: "14–28 days from payment. We ship from our warehouses in the US and EU." },
+      { q: "Which currencies do you accept?", a: "US dollars; KZT and UZS by agreement." },
+      { q: "How do I get a price list?", a: "Send a request with your SKU list or categories and we'll send prices within 1 business day." },
+    ] satisfies QA[],
+  },
+} satisfies Record<Lang, unknown>;
+
+export const ABOUT = {
+  ru: {
+    metaTitle: "О компании KIQ Labs Global — дистрибьютор витаминов из США и Европы",
+    metaDescription:
+      "KIQ Labs Global — международный B2B-дистрибьютор витаминов, БАДов и спортивного питания. Прямые контракты с производителями США и ЕС, офисы в Чикаго, Варшаве и Дубае.",
+    kicker: "О компании",
+    title: "KIQ Labs Global — дистрибьютор витаминов и спортивного питания из США и Европы",
+    lead: "Мы связываем производителей из США и ЕС с оптовыми покупателями в Центральной Азии, на Кавказе, в Монголии и ОАЭ: закупаем напрямую у фабрик и поставляем без цепочки посредников.",
+    whoTitle: "Чем мы занимаемся",
+    who: [
+      "KIQ Labs Global — международная B2B-компания. Мы занимаемся оптовыми поставками и представительством брендов витаминов, БАДов и спортивного питания из США и Европы.",
+      "В портфеле — 29+ брендов, среди них NOW Foods, Solgar, Optimum Nutrition, Life Extension, Pure Encapsulations, Swanson, BSN, Dymatize, Myprotein и OstroVit.",
+      "Мы работаем только с юридическими лицами: дистрибьюторами, аптечными сетями, интернет-магазинами и селлерами маркетплейсов.",
+    ],
+    principlesTitle: "Как мы работаем",
+    principles: [
+      { icon: "handshake", title: "Прямые контракты", body: "Закупаем у производителей, без 2–3 трейдеров в цепочке. Поэтому цена — до −35% к закупке через посредников." },
+      { icon: "boxes", title: "Только опт", body: "Работаем с компаниями. Минимальный заказ — $5 000 на один бренд." },
+      { icon: "receipt", title: "Прозрачная цена", body: "Прайс под ваш список SKU за 1 рабочий день, с расчётом логистики." },
+      { icon: "clock", title: "Понятные сроки", body: "Отгрузка 14–28 дней с момента оплаты со складов в США и ЕС." },
+    ],
+    geoTitle: "Офисы и склады",
+    geo: "Офисы — в Чикаго, Варшаве и Дубае, склады — в США и ЕС. Поставляем в Казахстан, Узбекистан, Таджикистан, Кыргызстан, Азербайджан, Грузию, Армению, Монголию и ОАЭ.",
+    qualityTitle: "Подлинность продукции",
+    quality:
+      "Продукция приходит от производителя по прямому контракту, без перепродажи через третьих лиц. Это снижает риск подделок и серого импорта. Документы производителя на партию — например, сертификат анализа (CoA) — предоставляем по запросу.",
+  },
+  en: {
+    metaTitle: "About KIQ Labs Global — distributor of US & EU vitamins",
+    metaDescription:
+      "KIQ Labs Global is an international B2B distributor of vitamins, supplements and sports nutrition. Direct contracts with US and EU manufacturers; offices in Chicago, Warsaw and Dubai.",
+    kicker: "About us",
+    title: "KIQ Labs Global — a distributor of vitamins and sports nutrition from the US and Europe",
+    lead: "We connect US and EU manufacturers with wholesale buyers in Central Asia, the Caucasus, Mongolia and the UAE: we buy directly from factories and supply without a chain of intermediaries.",
+    whoTitle: "What we do",
+    who: [
+      "KIQ Labs Global is an international B2B company. We do wholesale supply and brand representation for vitamins, dietary supplements and sports nutrition from the US and Europe.",
+      "Our portfolio has 29+ brands, including NOW Foods, Solgar, Optimum Nutrition, Life Extension, Pure Encapsulations, Swanson, BSN, Dymatize, Myprotein and OstroVit.",
+      "We work with companies only: distributors, pharmacy chains, online stores and marketplace sellers.",
+    ],
+    principlesTitle: "How we work",
+    principles: [
+      { icon: "handshake", title: "Direct contracts", body: "We buy from manufacturers, without 2–3 traders in the chain — so prices are up to 35% below buying through intermediaries." },
+      { icon: "boxes", title: "Wholesale only", body: "We work with companies. Minimum order: $5,000 per brand." },
+      { icon: "receipt", title: "Transparent pricing", body: "A price list for your SKUs in 1 business day, logistics included." },
+      { icon: "clock", title: "Clear lead times", body: "Shipping in 14–28 days from payment from our US and EU warehouses." },
+    ],
+    geoTitle: "Offices and warehouses",
+    geo: "Offices in Chicago, Warsaw and Dubai; warehouses in the US and EU. We supply Kazakhstan, Uzbekistan, Tajikistan, Kyrgyzstan, Azerbaijan, Georgia, Armenia, Mongolia and the UAE.",
+    qualityTitle: "Product authenticity",
+    quality:
+      "Products come from the manufacturer under a direct contract, not resold through third parties, which lowers the risk of counterfeits and grey imports. Manufacturer batch documents, such as a Certificate of Analysis (CoA), are available on request.",
+  },
+} as const;

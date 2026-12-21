@@ -109,7 +109,14 @@ const TEXT = {
   },
 } satisfies Record<B2BLang, unknown>;
 
-export function LeadForm({ lang }: { lang: B2BLang }) {
+export function LeadForm({
+  lang,
+  source = "b2b-landing",
+}: {
+  lang: B2BLang;
+  /** Источник заявки: рекламный лендинг или форма корпоративного сайта ("site"). */
+  source?: string;
+}) {
   const t = TEXT[lang];
   const businessOptions = BUSINESS_TYPES.map((v) => ({ value: v, label: optionLabel(v, lang) }));
   const countryOptions = [
@@ -186,7 +193,7 @@ export function LeadForm({ lang }: { lang: B2BLang }) {
     ) as Record<string, string>;
     const { fbp, fbc } = getMetaCookies();
     const res = await submitLead({
-      source: "b2b-landing",
+      source,
       company: company.trim(),
       role: businessType,
       volume,

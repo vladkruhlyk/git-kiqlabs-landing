@@ -1,14 +1,7 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
 import "./b2b.css";
 import { AttributionCapture } from "@/components/b2b/attribution-capture";
-
-// Gilroy в проекте нет — замена из DESIGN.md. Шрифт грузится только на /b2b/*.
-const manrope = Manrope({
-  subsets: ["latin", "cyrillic"],
-  variable: "--font-manrope",
-  display: "swap",
-});
+import { manrope } from "@/components/site/fonts";
 
 // Ветка /b2b — страницы под рекламу: не индексируются и не связаны с навигацией сайта.
 export const metadata: Metadata = {

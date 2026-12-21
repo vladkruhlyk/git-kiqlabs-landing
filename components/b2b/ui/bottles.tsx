@@ -103,12 +103,21 @@ const CLUSTER_SLOTS = [
  * в центре, поменьше по краям, самые маленькие сзади. ids идут от заднего
  * яруса к переднему (до 7 штук). Плавает вся группа целиком.
  */
-export function ProductCluster({ ids, className }: { ids: BottleId[]; className?: string }) {
+export function ProductCluster({
+  ids,
+  className,
+  eager,
+}: {
+  ids: BottleId[];
+  className?: string;
+  /** На первом экране — грузить сразу, без lazy. */
+  eager?: boolean;
+}) {
   return (
     <div aria-hidden className={cn("pointer-events-none relative", className)}>
       <div className="b2b-float relative aspect-[100/80]" style={{ animationDuration: "7s" }}>
         {ids.slice(0, CLUSTER_SLOTS.length).map((id, i) => (
-          <BottleImg key={id} id={id} index={i} still className={cn("absolute h-auto", CLUSTER_SLOTS[i])} />
+          <BottleImg key={id} id={id} index={i} still eager={eager} className={cn("absolute h-auto", CLUSTER_SLOTS[i])} />
         ))}
       </div>
       {/* Мягкая тень-«пол» под передним ярусом */}

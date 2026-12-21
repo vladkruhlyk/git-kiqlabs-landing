@@ -8,7 +8,7 @@ import { services } from "@/lib/site/content/services";
 import { pageMetadata } from "@/lib/site/seo";
 import { itemListLd } from "@/lib/site/schema";
 import { ArticlesGrid, CtaBand, FaqSection, PageHero, PointsGrid, PrimaryCta, RowHeader } from "../blocks";
-import { MarketsGrid } from "../cards";
+import { MarketsGrid, MarketsMapBlock } from "../cards";
 import { JsonLd } from "../json-ld";
 
 export function marketsMetadata(lang: Lang) {
@@ -24,7 +24,7 @@ export function MarketsIndexPage({ lang }: { lang: Lang }) {
       <JsonLd data={itemListLd(lang, list.map((m) => ({ name: m.name, path: `/markets/${m.slug}` })))} />
       <PageHero lang={lang} crumbs={[{ name: t.kicker, path: "/markets" }]} kicker={t.kicker} title={t.title} lead={t.lead} actions={<PrimaryCta lang={lang} />} />
       <Section className="pt-0 lg:pt-0">
-        <MarketsGrid lang={lang} markets={list} />
+        <MarketsMapBlock lang={lang} markets={list} />
       </Section>
       <Section>
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">

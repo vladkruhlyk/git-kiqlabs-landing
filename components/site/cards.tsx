@@ -5,6 +5,8 @@ import type { Brand } from "@/lib/b2b/constants";
 import type { SiteBrand } from "@/lib/site/brands";
 import { href, type Lang } from "@/lib/site/config";
 import type { Market } from "@/lib/site/content/markets";
+import { marketMap } from "@/lib/site/map";
+import { MarketsMap } from "./markets-map";
 
 /**
  * Логотип бренда, выровненный по площади (как в ленте брендов): вытянутые
@@ -81,5 +83,18 @@ export function MarketsGrid({ lang, markets }: { lang: Lang; markets: readonly M
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Карта рынков с готовыми контурами стран (считаются на сервере). */
+export function MarketsMapBlock({ lang, markets }: { lang: Lang; markets: readonly Market[] }) {
+  const { shapes, pins } = marketMap();
+  return (
+    <MarketsMap
+      shapes={shapes}
+      pins={pins}
+      legend={lang === "en" ? `Active markets · ${markets.length}` : `Активные рынки · ${markets.length}`}
+      markets={markets.map((m) => ({ code: m.code, name: m.name, flag: m.flag, note: m.facts[0]?.value ?? "", href: href(lang, `/markets/${m.slug}`) }))}
+    />
   );
 }

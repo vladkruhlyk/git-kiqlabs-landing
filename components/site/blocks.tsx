@@ -227,7 +227,7 @@ export function CtaBand({ lang, title, body, button }: { lang: Lang; title?: str
         <PrimaryCta lang={lang} label={button ?? t.button} className="mt-8" />
         <p className="mt-4 text-[14px] leading-[1.4] text-[var(--color-slate-gray)]">{ui(lang).onlyB2B}</p>
       </div>
-      <div className="site-hero-gradient mx-auto mt-12 overflow-hidden rounded-[32px] px-6 pt-10 sm:px-16">
+      <div className="site-hero-gradient relative mx-auto mt-12 overflow-hidden rounded-[32px] px-6 pt-10 sm:px-16">
         <ProductCluster
           className="mx-auto w-full max-w-[560px]"
           ids={["solgar-coq10", "vitamin-d3", "solgar-vitamin-d3", "now-magnesium-citrate", "triple-zinc", "solgar-vitamin-c", "now-vitamin-d3"]}

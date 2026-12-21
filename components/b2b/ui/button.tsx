@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "dark";
+type Variant = "primary" | "dark" | "light" | "outline" | "ghost";
 type Size = "md" | "lg";
 
 type Style = {
@@ -16,6 +16,11 @@ const VARIANTS: Record<Variant, string> = {
   primary:
     "bg-[var(--color-signal-blue)] text-[var(--color-paper)] b2b-shadow-button hover:brightness-95",
   dark: "bg-[var(--color-ink-navy)] text-[var(--color-paper)] hover:brightness-125",
+  // Корпоративный сайт: белая кнопка на градиенте, контурная и прозрачная на тёмном.
+  light: "bg-[var(--color-paper)] text-[var(--color-ink-navy)] b2b-shadow-button hover:bg-[var(--color-pebble)]",
+  outline:
+    "border border-[var(--color-hairline)] bg-[var(--color-paper)] text-[var(--color-ink-navy)] hover:border-[var(--color-ink-navy)]",
+  ghost: "border border-white/50 bg-white/10 text-[var(--color-paper)] backdrop-blur hover:bg-white/20",
 };
 
 const SIZES: Record<Size, string> = {

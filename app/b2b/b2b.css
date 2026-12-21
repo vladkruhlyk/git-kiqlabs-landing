@@ -332,6 +332,30 @@
     border-bottom: 0;
   }
 
+  /* ─── Корпоративный сайт (.b2b.site): кремовый холст, градиентные панели,
+     надзаголовки капсом. Рекламные страницы /b2b этих классов не используют. */
+  .b2b.site {
+    --color-cloud: #faf8f4;
+    background: #faf8f4;
+  }
+  .b2b .site-hero-gradient {
+    background: linear-gradient(180deg, #3d6cf0 0%, #7c8df2 36%, #c6a3e8 68%, #f5c8a9 100%);
+  }
+  .b2b .site-soft-gradient {
+    background: linear-gradient(160deg, #e7eeff 0%, #f0eafd 55%, #fdefe4 100%);
+  }
+  .b2b .site-card-gradient {
+    background: linear-gradient(180deg, #ffffff 40%, #eef1ff 75%, #f6ecfb 100%);
+  }
+  .b2b .site-eyebrow {
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-slate-gray);
+  }
+
   /* Elevation из DESIGN.md */
   .b2b .b2b-shadow-card {
     box-shadow: var(--shadow-sm);

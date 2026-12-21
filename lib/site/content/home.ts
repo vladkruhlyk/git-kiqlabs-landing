@@ -26,6 +26,7 @@ export const HOME = {
     marketsLead: "Девять стран в фокусе. Офисы в Чикаго, Варшаве и Дубае, склады в США и ЕС.",
     allMarkets: "Все рынки",
     processTitle: "Как устроена поставка",
+    processLead: "От заявки до отгрузки — четыре шага и понятные сроки. Прайс под ваш список SKU готовим за 1 рабочий день.",
     process: [
       { title: "Заявка", body: "Список SKU или категорий, объём и страна поставки." },
       { title: "Прайс за 1 рабочий день", body: "Цены по вашим позициям и расчёт логистики." },
@@ -70,6 +71,7 @@ export const HOME = {
     marketsLead: "Nine focus countries. Offices in Chicago, Warsaw and Dubai; warehouses in the US and EU.",
     allMarkets: "All markets",
     processTitle: "How supply works",
+    processLead: "From request to shipment — four steps and clear lead times. We price your SKU list within 1 business day.",
     process: [
       { title: "Request", body: "Your SKU list or categories, volume and destination country." },
       { title: "Price list in 1 business day", body: "Prices for your items plus a logistics estimate." },

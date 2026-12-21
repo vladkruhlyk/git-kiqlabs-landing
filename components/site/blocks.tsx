@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Check, ChevronRight } from "lucide-react";
 import { Accordion } from "@/components/b2b/ui/accordion";
-import { Blob } from "@/components/b2b/ui/blob";
+import { ProductCluster } from "@/components/b2b/ui/bottles";
 import { buttonClass } from "@/components/b2b/ui/button";
 import { Badge, Card } from "@/components/b2b/ui/card";
 import { Container, Section, SectionHeader } from "@/components/b2b/ui/chrome";
@@ -46,6 +46,11 @@ export function Breadcrumbs({ lang, crumbs }: { lang: Lang; crumbs: Crumb[] }) {
 
 /* ─────────── Первый экран страницы ─────────── */
 
+/** Надзаголовок капсом над заголовком секции. */
+export function Eyebrow({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <p className={cn("site-eyebrow", className)}>{children}</p>;
+}
+
 export function Checks({ items, className }: { items: readonly string[]; className?: string }) {
   return (
     <ul className={cn("flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-medium leading-[1.4] text-[var(--color-slate-gray)]", className)}>
@@ -79,18 +84,18 @@ export function PageHero({
   visual?: React.ReactNode;
 }) {
   return (
-    <section className="relative pb-12 pt-6 lg:pb-16 lg:pt-8">
+    <section className="relative pb-12 pt-4 lg:pb-16 lg:pt-6">
       <Container>
         {crumbs && <Breadcrumbs lang={lang} crumbs={crumbs} />}
         <div
           className={cn(
-            "mt-8 grid grid-cols-1 items-center gap-12 lg:mt-10",
+            "site-soft-gradient mt-4 grid grid-cols-1 items-center gap-12 rounded-[32px] px-6 py-10 sm:px-10 lg:mt-5 lg:px-14 lg:py-16",
             visual && "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16",
           )}
         >
           <div className={cn(!visual && "max-w-[860px]")}>
-            <Badge size="md">{kicker}</Badge>
-            <h1 className="b2b-display mt-5 text-balance">{title}</h1>
+            <Eyebrow>{kicker}</Eyebrow>
+            <h1 className="b2b-display mt-4 text-balance">{title}</h1>
             <p className="b2b-lead mt-5 max-w-[640px]">{lead}</p>
             {highlights && highlights.length > 0 && <Checks items={highlights} className="mt-6" />}
             {actions && <div className="mt-8 flex flex-col gap-3 sm:flex-row">{actions}</div>}
@@ -104,7 +109,7 @@ export function PageHero({
 
 export function PrimaryCta({ lang, label, className }: { lang: Lang; label?: string; className?: string }) {
   return (
-    <Link href={`${href(lang, "/contacts")}#form`} className={buttonClass({ size: "lg", className: cn("w-full sm:w-auto", className) })}>
+    <Link href={`${href(lang, "/contacts")}#form`} className={buttonClass({ variant: "dark", size: "lg", className: cn("w-full sm:w-auto", className) })}>
       {label ?? ui(lang).cta}
     </Link>
   );
@@ -112,7 +117,7 @@ export function PrimaryCta({ lang, label, className }: { lang: Lang; label?: str
 
 export function SecondaryLink({ to, children }: { to: string; children: React.ReactNode }) {
   return (
-    <Link href={to} className={buttonClass({ variant: "dark", size: "lg", className: "w-full sm:w-auto" })}>
+    <Link href={to} className={buttonClass({ variant: "outline", size: "lg", className: "w-full sm:w-auto" })}>
       {children}
     </Link>
   );
@@ -200,7 +205,8 @@ export function FaqSection({ lang, items, title }: { lang: Lang; items: readonly
   return (
     <Section>
       <JsonLd data={faqLd(items)} />
-      <SectionHeader title={title ?? ui(lang).faq} />
+      <Eyebrow className="text-center">{lang === "en" ? "FAQ" : "Вопросы и ответы"}</Eyebrow>
+      <SectionHeader title={title ?? ui(lang).faq} className="mt-4" />
       <div className="mx-auto mt-10 max-w-[800px]">
         <Accordion items={items} />
       </div>
@@ -213,16 +219,19 @@ export function FaqSection({ lang, items, title }: { lang: Lang; items: readonly
 export function CtaBand({ lang, title, body, button }: { lang: Lang; title?: string; body?: string; button?: string }) {
   const t = ui(lang).ctaBand;
   return (
-    <Section>
-      <div className="relative overflow-hidden rounded-[24px] bg-[var(--color-ink-navy)] px-6 py-12 text-center sm:px-12 lg:py-16">
-        <Blob color="cyan" className="-left-10 -top-16 size-56 opacity-30" />
-        <Blob color="magenta" className="-bottom-20 -right-10 size-64 opacity-25" />
-        <div className="relative">
-          <h2 className="b2b-h2 mx-auto max-w-[760px] text-balance text-[var(--color-paper)]">{title ?? t.title}</h2>
-          <p className="mx-auto mt-4 max-w-[600px] text-[18px] leading-[1.5] text-[var(--color-mist-gray)]">{body ?? t.body}</p>
-          <PrimaryCta lang={lang} label={button ?? t.button} className="mt-8" />
-          <p className="mt-4 text-[14px] leading-[1.4] text-[var(--color-mist-gray)]">{ui(lang).onlyB2B}</p>
-        </div>
+    <Section className="pb-4 lg:pb-6">
+      <div className="text-center">
+        <Eyebrow>{lang === "en" ? "Get started" : "Начать работу"}</Eyebrow>
+        <h2 className="b2b-h2 mx-auto mt-4 max-w-[760px] text-balance">{title ?? t.title}</h2>
+        <p className="b2b-lead mx-auto mt-4 max-w-[600px]">{body ?? t.body}</p>
+        <PrimaryCta lang={lang} label={button ?? t.button} className="mt-8" />
+        <p className="mt-4 text-[14px] leading-[1.4] text-[var(--color-slate-gray)]">{ui(lang).onlyB2B}</p>
+      </div>
+      <div className="site-hero-gradient relative mx-auto mt-12 overflow-hidden rounded-[32px] px-6 pt-10 sm:px-16">
+        <ProductCluster
+          className="mx-auto w-full max-w-[560px]"
+          ids={["solgar-coq10", "vitamin-d3", "solgar-vitamin-d3", "now-magnesium-citrate", "triple-zinc", "solgar-vitamin-c", "now-vitamin-d3"]}
+        />
       </div>
     </Section>
   );
@@ -274,10 +283,21 @@ export function ArticlesGrid({ lang, articles }: { lang: Lang; articles: readonl
 }
 
 /** Заголовок секции слева + ссылка «все …» справа. */
-export function RowHeader({ title, lead, link }: { title: string; lead?: string; link?: { to: string; label: string } }) {
+export function RowHeader({
+  title,
+  lead,
+  link,
+  eyebrow,
+}: {
+  title: string;
+  lead?: string;
+  link?: { to: string; label: string };
+  eyebrow?: string;
+}) {
   return (
     <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
       <div className="max-w-[720px]">
+        {eyebrow && <Eyebrow className="mb-3">{eyebrow}</Eyebrow>}
         <h2 className="b2b-h2 text-balance">{title}</h2>
         {lead && <p className="b2b-lead mt-3">{lead}</p>}
       </div>

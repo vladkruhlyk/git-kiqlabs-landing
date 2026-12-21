@@ -10,6 +10,7 @@ import { PHONE, PHONE_HREF } from "@/lib/b2b/constants";
 import { href, type Lang } from "@/lib/site/config";
 import { ui } from "@/lib/site/i18n";
 import { cn } from "@/lib/utils";
+import { IconTile } from "./icons";
 
 /**
  * Адрес этой же страницы на другом языке. Статьи пока есть не на всех языках,
@@ -42,7 +43,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-[var(--color-hairline)] bg-[var(--color-paper)]/90 backdrop-blur">
+      <header className="sticky top-0 z-50 border-b border-[var(--color-hairline)]/70 bg-[var(--color-paper)]/95 backdrop-blur">
         <Container className="flex h-16 items-center justify-between gap-6">
           <Link href={href(lang, "/")} aria-label="KIQ Labs Global" className="shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -74,21 +75,24 @@ export function SiteHeader({ lang }: { lang: Lang }) {
                   </Link>
                   {item.children && (
                     <div className="invisible absolute left-0 top-full pt-2 opacity-0 transition-opacity duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                      <ul className="w-[320px] rounded-[16px] border border-[var(--color-hairline)] bg-[var(--color-paper)] p-2 b2b-shadow-product">
+                      <ul className="w-[380px] rounded-[20px] border border-[var(--color-hairline)] bg-[var(--color-paper)] p-3 b2b-shadow-product">
                         {item.children.map((c) => (
                           <li key={c.path}>
                             <Link
                               href={href(lang, c.path)}
-                              className="block rounded-[12px] px-3 py-2.5 transition-colors hover:bg-[var(--color-pebble)]"
+                              className="flex items-start gap-3 rounded-[14px] p-3 transition-colors hover:bg-[var(--color-pebble)]"
                             >
-                              <span className="block text-[15px] font-semibold leading-[1.4] text-[var(--color-ink-navy)]">
-                                {c.label}
-                              </span>
-                              {c.desc && (
-                                <span className="block text-[13px] leading-[1.4] text-[var(--color-slate-gray)]">
-                                  {c.desc}
+                              {c.icon && <IconTile name={c.icon} className="size-10 rounded-[10px] [&>svg]:size-5" />}
+                              <span>
+                                <span className="block text-[15px] font-semibold leading-[1.4] text-[var(--color-ink-navy)]">
+                                  {c.label}
                                 </span>
-                              )}
+                                {c.desc && (
+                                  <span className="block text-[13px] leading-[1.4] text-[var(--color-slate-gray)]">
+                                    {c.desc}
+                                  </span>
+                                )}
+                              </span>
                             </Link>
                           </li>
                         ))}
@@ -109,7 +113,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
             >
               {t.langShort}
             </Link>
-            <Link href={`${href(lang, "/contacts")}#form`} className={buttonClass({ size: "md", className: "hidden text-[16px] sm:inline-flex" })}>
+            <Link href={`${href(lang, "/contacts")}#form`} className={buttonClass({ variant: "dark", size: "md", className: "hidden text-[15px] sm:inline-flex" })}>
               {t.cta}
             </Link>
             <button
@@ -157,7 +161,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
                 </li>
               ))}
             </ul>
-            <Link href={`${href(lang, "/contacts")}#form`} className={buttonClass({ size: "lg", full: true, className: "mt-6" })}>
+            <Link href={`${href(lang, "/contacts")}#form`} className={buttonClass({ variant: "dark", size: "lg", full: true, className: "mt-6" })}>
               {t.cta}
             </Link>
             <a

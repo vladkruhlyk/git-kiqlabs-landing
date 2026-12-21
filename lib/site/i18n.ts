@@ -1,6 +1,7 @@
 import type { Lang } from "./config";
+import type { IconName } from "./content/types";
 
-export type NavLink = { label: string; path: string; desc?: string };
+export type NavLink = { label: string; path: string; desc?: string; icon?: IconName };
 export type NavItem = NavLink & { children?: NavLink[] };
 
 const RU = {
@@ -10,18 +11,18 @@ const RU = {
       label: "Услуги",
       path: "/services",
       children: [
-        { label: "Оптовые поставки", path: "/services/wholesale", desc: "29+ брендов напрямую с фабрик" },
-        { label: "Представительство брендов", path: "/services/brand-representation", desc: "Для производителей из США и ЕС" },
-        { label: "Выход на новый рынок", path: "/services/market-entry", desc: "Для тех, кто начинает импорт" },
+        { label: "Оптовые поставки", path: "/services/wholesale", desc: "29+ брендов напрямую с фабрик", icon: "boxes" },
+        { label: "Представительство брендов", path: "/services/brand-representation", desc: "Для производителей из США и ЕС", icon: "badge" },
+        { label: "Выход на новый рынок", path: "/services/market-entry", desc: "Для тех, кто начинает импорт", icon: "compass" },
       ],
     },
     {
       label: "Клиентам",
       path: "/clients",
       children: [
-        { label: "Дистрибьюторам", path: "/clients/distributors", desc: "Регулярные поставки под ваш регион" },
-        { label: "Аптечным сетям", path: "/clients/pharmacies", desc: "Бренды для аптечной полки" },
-        { label: "Интернет-магазинам и селлерам", path: "/clients/marketplaces", desc: "Kaspi, Uzum, Noon, Amazon" },
+        { label: "Дистрибьюторам", path: "/clients/distributors", desc: "Регулярные поставки под ваш регион", icon: "truck" },
+        { label: "Аптечным сетям", path: "/clients/pharmacies", desc: "Бренды для аптечной полки", icon: "pill" },
+        { label: "Интернет-магазинам и селлерам", path: "/clients/marketplaces", desc: "Kaspi, Uzum, Noon, Amazon", icon: "cart" },
       ],
     },
     { label: "Бренды", path: "/brands" },
@@ -36,6 +37,7 @@ const RU = {
   langSwitch: "English",
   langShort: "EN",
   footer: {
+    slogan: "Опт без посредников — от фабрики до вашего склада.",
     tagline:
       "Международный B2B-дистрибьютор витаминов, БАДов и спортивного питания из США и Европы. Только опт.",
     company: "Компания",
@@ -73,18 +75,18 @@ const EN: SiteUI = {
       label: "Services",
       path: "/services",
       children: [
-        { label: "Wholesale supply", path: "/services/wholesale", desc: "29+ brands direct from manufacturers" },
-        { label: "Brand representation", path: "/services/brand-representation", desc: "For US and EU manufacturers" },
-        { label: "Market entry", path: "/services/market-entry", desc: "For companies starting to import" },
+        { label: "Wholesale supply", path: "/services/wholesale", desc: "29+ brands direct from manufacturers", icon: "boxes" },
+        { label: "Brand representation", path: "/services/brand-representation", desc: "For US and EU manufacturers", icon: "badge" },
+        { label: "Market entry", path: "/services/market-entry", desc: "For companies starting to import", icon: "compass" },
       ],
     },
     {
       label: "Clients",
       path: "/clients",
       children: [
-        { label: "Distributors", path: "/clients/distributors", desc: "Regular supply for your region" },
-        { label: "Pharmacy chains", path: "/clients/pharmacies", desc: "Brands for the pharmacy shelf" },
-        { label: "Online stores & sellers", path: "/clients/marketplaces", desc: "Kaspi, Uzum, Noon, Amazon" },
+        { label: "Distributors", path: "/clients/distributors", desc: "Regular supply for your region", icon: "truck" },
+        { label: "Pharmacy chains", path: "/clients/pharmacies", desc: "Brands for the pharmacy shelf", icon: "pill" },
+        { label: "Online stores & sellers", path: "/clients/marketplaces", desc: "Kaspi, Uzum, Noon, Amazon", icon: "cart" },
       ],
     },
     { label: "Brands", path: "/brands" },
@@ -99,6 +101,7 @@ const EN: SiteUI = {
   langSwitch: "Русский",
   langShort: "RU",
   footer: {
+    slogan: "Wholesale without middlemen — from factory to your warehouse.",
     tagline:
       "International B2B distributor of vitamins, dietary supplements and sports nutrition from the US and Europe. Wholesale only.",
     company: "Company",

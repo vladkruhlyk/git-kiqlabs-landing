@@ -1,0 +1,48 @@
+{
+  "slug": "supplement-registration-uae",
+  "category": "import",
+  "date": "2026-12-21",
+  "ru": {
+    "title": "Регистрация БАДов (health supplements) в ОАЭ для импортёра",
+    "description": "Как зарегистрировать БАДы (health supplements) в ОАЭ: EDE и Montaji в Дубае, кто подаёт заявку, документы, этикетка, ввоз партии, пошлина 5% и НДС 5%.",
+    "summary": [
+      "Health supplement регистрируют до ввоза партии, и заявителем может быть только компания с лицензией в ОАЭ.",
+      "Федеральную регистрацию пищевых добавок как healthcare products ведёт Emirates Drug Establishment (EDE): рассмотрение — 45 рабочих дней, разрешение действует 5 лет.",
+      "Для продаж в Дубае нужна регистрация в системе Montaji Дубайского муниципалитета; она тоже действует 5 лет.",
+      "При ввозе в Дубай у товара должно оставаться не меньше 50% срока годности и не меньше шести месяцев.",
+      "Таможенная пошлина — 5% от стоимости CIF по единому тарифу ССАГПЗ, НДС при импорте — 5%."
+    ],
+    "faq": [
+      {
+        "q": "Может ли иностранный производитель сам зарегистрировать БАД в ОАЭ?",
+        "a": "Нет. В EDE заявку подаёт медицинский склад с лицензией EDE, в Дубае — компания, учреждённая в Дубае или имеющая там склад и профильную лицензию. Иностранный производитель работает через такую местную компанию."
+      },
+      {
+        "q": "Можно ли продавать в Дубае витамин D 5000 МЕ?",
+        "a": "По техническим требованиям Дубайского муниципалитета (версия 2024 года) верхний предел витамина D для взрослых — 100 мкг (4 000 МЕ) в сутки. Продукт с суточной дозой 5 000 МЕ (125 мкг) этот предел превышает; актуальную версию требований стоит проверить перед подачей."
+      },
+      {
+        "q": "Нужен ли халяль-сертификат на БАДы для ОАЭ?",
+        "a": "Для федеральной регистрации в EDE сертификат халяль входит в обязательный список документов. Дубайский муниципалитет может запросить его, особенно если в составе есть ингредиенты животного происхождения, например желатин."
+      },
+      {
+        "q": "Можно ли рекламировать БАД в соцсетях в ОАЭ без согласования?",
+        "a": "В Дубае реклама health supplements, включая посты в соцсетях, требует предварительного одобрения через Montaji. Федеральный закон о медицинской продукции тоже запрещает рекламу без одобрения регулятора."
+      },
+      {
+        "q": "Сколько стоит регистрация БАДа в EDE?",
+        "a": "В карточке услуги EDE на декабрь 2026 года указаны сбор за заявку AED 100 и регистрационный сбор AED 5 000. Тарифы могут меняться, поэтому сумму стоит проверить на портале EDE перед подачей."
+      }
+    ]
+  },
+  "sources": [
+    { "title": "Issuance of Marketing Authorisation for a Healthcare Product (Emirates Drug Establishment)", "url": "https://www.ede.gov.ae/en/w/issuance-of-marketing-authorization-for-a-healthcare-product" },
+    { "title": "Technical Guidelines for Health Supplements, DM-HSD-GU29-TGHS2, v2.0, May 2024 (Dubai Municipality)", "url": "https://dmpmedia.dm.gov.ae/uploads/2024/07/DM-HSD-GU29-TGHS2_Technical-Guidelines-for-Health-Supplements_V2.pdf" },
+    { "title": "Technical Guidelines for Consumer Products Import and Re-export, DM-HSD-GU100-CPIE2, v2.0, May 2025 (Dubai Municipality)", "url": "https://dmpmedia.dm.gov.ae/uploads/2025/05/DM-HSD-GU100-CPIE2_Guidelines-for-Consumer-Products-Import-and-Re-export-V.2.pdf" },
+    { "title": "UAE pharmaceutical law: 10 things businesses should know — Federal Decree-Law No. 38/2024 (Pinsent Masons)", "url": "https://www.pinsentmasons.com/en-gb/out-law/analysis/uae-pharmaceutical-law-10-things-businesses-should-know" },
+    { "title": "Customs Union for GCC States (Federal Authority for Identity, Citizenship, Customs & Port Security)", "url": "https://icp.gov.ae/en/customs-union-for-gcc/" },
+    { "title": "E-Commerce VAT Guide (UAE Federal Tax Authority)", "url": "https://tax.gov.ae/DataFolder/Files/Pdf/E-Commerce%20-%20VAT%20Guide%20-%20EN%20-%2009%2008%202020.pdf" },
+    { "title": "United Arab Emirates — Corporate — Other taxes (PwC Worldwide Tax Summaries)", "url": "https://taxsummaries.pwc.com/united-arab-emirates/corporate/other-taxes" }
+  ],
+  "related": ["supplier-documents-coa-gmp", "landed-cost-supplements", "choose-wholesale-supplier"]
+}

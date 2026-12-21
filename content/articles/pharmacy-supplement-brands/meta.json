@@ -1,0 +1,61 @@
+{
+  "slug": "pharmacy-supplement-brands",
+  "category": "products",
+  "date": "2026-12-21",
+  "ru": {
+    "title": "Solgar, NOW, Life Extension, Pure Encapsulations: бренды для аптеки",
+    "description": "Чем отличаются Solgar, NOW Foods, Life Extension и Pure Encapsulations: владельцы, ассортимент, форматы и как сочетать их в аптечной матрице без дублирования.",
+    "summary": [
+      "NOW Foods (1968, семейная компания) — более 1 400 позиций; удобна как база ежедневной витаминной полки.",
+      "Solgar (с 1947 года, Nestlé Health Science) — более 300 продуктов в золотой этикетке, производство небольшими партиями.",
+      "Life Extension (1980, частная компания) — около 400 продуктов в 40+ категориях, 99% добавок производится в США.",
+      "Pure Encapsulations (1991, Nestlé Health Science с 2018 года) — гипоаллергенные формулы без стеарата магния, глютена и искусственных красителей.",
+      "В матрице удобно дать каждому бренду роль: база, премиум в базовых категориях, специализированные формулы и «free-from»."
+    ],
+    "faq": [
+      {
+        "q": "Кому принадлежат Solgar и Pure Encapsulations?",
+        "a": "Оба бренда входят в портфель Nestlé Health Science. Pure Encapsulations перешёл к Nestlé в 2018 году вместе с покупкой Atrium Innovations."
+      },
+      {
+        "q": "Где производится Life Extension?",
+        "a": "По данным компании, 99% её добавок производится в США; производственно-логистическая площадка находится в Нью-Джерси, а производство зарегистрировано по стандарту GMP в NSF International."
+      },
+      {
+        "q": "Чем Pure Encapsulations отличается от обычных витаминов?",
+        "a": "Бренд специализируется на гипоаллергенных формулах: по его данным, продукты не содержат стеарата магния, глютена, гидрогенизированных жиров, искусственных подсластителей и красителей. Исторически бренд продаётся через специалистов здравоохранения."
+      },
+      {
+        "q": "Сколько брендов витаминов нужно аптеке на старте?",
+        "a": "Обычно достаточно двух: бренда с широкой базовой матрицей и премиального бренда в тех же категориях. Специализированные линейки добавляют позже, когда появятся данные о спросе."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "A Legacy of Family & Employee Ownership (NOW Foods)",
+      "url": "https://www.nowfoods.com/about-now/legacy-family-employee-ownership"
+    },
+    {
+      "title": "About Solgar (Solgar UK)",
+      "url": "https://solgar.co.uk/pages/about-solgar"
+    },
+    {
+      "title": "Brands (Nestlé Health Science)",
+      "url": "https://www.nestlehealthscience.com/brands"
+    },
+    {
+      "title": "About Life Extension — Fast Facts (Life Extension)",
+      "url": "https://www.lifeextension.com/about"
+    },
+    {
+      "title": "The Demand for Free-From Products (Pure Encapsulations)",
+      "url": "https://www.pureencapsulationspro.com/free-from-products"
+    }
+  ],
+  "related": [
+    "pharmacy-supplement-assortment",
+    "vitamin-d3-magnesium-pharmacy",
+    "original-now-foods-check"
+  ]
+}

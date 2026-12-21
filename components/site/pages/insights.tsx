@@ -17,7 +17,7 @@ export function insightsMetadata(lang: Lang) {
   return pageMetadata({ lang, path: "/insights", title: t.metaTitle, description: t.metaDescription });
 }
 
-const ORDER: ArticleCategory[] = ["import", "sourcing", "economics"];
+const ORDER: ArticleCategory[] = ["import", "sourcing", "products", "sales", "economics"];
 
 export function InsightsIndexPage({ lang }: { lang: Lang }) {
   const t = INSIGHTS_INDEX[lang];

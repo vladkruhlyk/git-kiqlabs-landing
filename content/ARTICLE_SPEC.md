@@ -37,8 +37,9 @@
 }
 ```
 
-`category` — одно из: `import` (ввоз и регистрация), `sourcing` (выбор поставщика,
-документы), `economics` (цены, маржа, себестоимость).
+`category` — одно из: `import` (ввоз, регистрация, маркировка), `sourcing` (выбор
+поставщика, договор, документы), `products` (категории и бренды), `sales`
+(маркетплейсы и розница клиента), `economics` (цены, маржа, себестоимость, валюта).
 `faq` — 3–5 вопросов, которых НЕТ дословно в тексте как отдельного раздела.
 `sources` — только реально открытые и проверенные страницы; приоритет официальным
 (госорганы, eec.eaeunion.org, adilet.zan.kz, lex.uz, u.ae, законы, регуляторы).
@@ -61,7 +62,7 @@
   `/brands/myprotein`, `/brands/ostrovit`, `/markets`, `/markets/kazakhstan`,
   `/markets/uzbekistan`, `/markets/tajikistan`, `/markets/kyrgyzstan`, `/markets/azerbaijan`,
   `/markets/georgia`, `/markets/armenia`, `/markets/mongolia`, `/markets/uae`, `/contacts`,
-  а также `/insights/<слаг другой статьи из списка ниже>`. 2–5 внутренних ссылок на статью.
+  а также `/insights/<слаг любой статьи из списков ниже>`. 2–5 внутренних ссылок на статью.
 
 ### Факты — главное правило
 
@@ -107,3 +108,43 @@
 6. `direct-contract-vs-trader` — Прямой контракт с производителем или трейдер: где импортёр теряет маржу
 7. `supplier-documents-coa-gmp` — Какие документы запрашивать у поставщика БАДов: CoA, GMP, сертификат свободной продажи
 8. `landed-cost-supplements` — Себестоимость импорта витаминов: как посчитать landed cost
+
+### Вторая волна (декабрь 2026)
+
+9. `import-supplements-kyrgyzstan` — Как ввезти БАДы в Кыргызстан: СГР, этикетка, таможня
+10. `import-supplements-armenia` — Импорт БАДов в Армению: что нужно импортёру в ЕАЭС
+11. `import-supplements-tajikistan` — Ввоз БАДов в Таджикистан: разрешения и сертификация
+12. `supplement-registration-azerbaijan` — Регистрация БАДов в Азербайджане
+13. `import-supplements-georgia` — Импорт пищевых добавок в Грузию
+14. `import-supplements-mongolia` — Ввоз БАДов в Монголию: требования для импортёра
+15. `data-matrix-marking-kazakhstan` — Маркировка БАДов Data Matrix в Казахстане: пошагово
+16. `asl-belgisi-uzbekistan` — Asl Belgisi: маркировка БАДов в Узбекистане
+17. `supplement-label-eaeu` — Этикетка БАДа для ЕАЭС: обязательные сведения по ТР ТС 022/2011
+18. `sports-nutrition-sgr-eaeu` — Спортивное питание в ЕАЭС: нужна ли СГР на протеин
+19. `original-now-foods-check` — Как отличить оригинальный NOW Foods от подделки
+20. `grey-import-supplements` — Серый импорт витаминов: риски для дистрибьютора и аптеки
+21. `shelf-life-supply-contract` — Остаточный срок годности: какой требовать в договоре поставки
+22. `supplement-supply-contract` — Договор поставки БАДов: пункты, которые нельзя пропустить
+23. `incoterms-supplement-import` — Incoterms для импорта витаминов: EXW, FCA, CIP, DAP на примерах
+24. `first-order-5000` — Первый заказ на $5 000: как собрать ассортимент под стартовый бюджет
+25. `distributor-vs-us-factory` — Дистрибьютор или напрямую с фабрикой США: когда что выгоднее
+26. `wholesale-protein` — Протеин оптом: как выбрать бренд и формат для продаж
+27. `wholesale-omega-3` — Омега-3 оптом: что смотреть в спецификации (EPA/DHA, окисление, IFOS)
+28. `wholesale-probiotics` — Пробиотики оптом: хранение и логистика без потери качества
+29. `vitamin-d3-magnesium-pharmacy` — Витамин D3 и магний для аптеки: формы, дозировки, форматы
+30. `pharmacy-supplement-brands` — Solgar, NOW, Life Extension, Pure Encapsulations: бренды для аптечной полки
+31. `sports-nutrition-brands-distributor` — Optimum Nutrition, Dymatize, BSN, Myprotein: бренды спортпита для дистрибьютора
+32. `sell-supplements-kaspi` — Как продавать БАДы на Kaspi: требования к продавцу и карточке
+33. `sell-supplements-uzum` — БАДы на Uzum Market: что нужно селлеру
+34. `sell-supplements-noon-amazon-uae` — Продажа добавок на Noon и Amazon.ae
+35. `pharmacy-supplement-assortment` — Ассортимент БАДов для аптеки: с чего начать матрицу
+36. `supplement-markup-pricing` — Наценка на БАДы: как считать розничную цену и маржу
+37. `currency-risk-import-payment` — Валютный риск при импорте: оплата в USD, тенге и сумах
+38. `brand-launch-cost-kazakhstan` — Сколько стоит вывести бренд БАДов на рынок Казахстана
+
+### Английская версия (только где попросили)
+
+Файл `en.md` и блок `"en"` в meta.json с теми же полями, что `"ru"` (title, description,
+summary, faq). Текст — не дословный перевод, а нормальный английский для закупщика из ОАЭ
+и Европы. Внутренние ссылки в en.md — с префиксом `/en` (`/en/markets/uae`), кроме ссылок на
+статьи без английской версии — на них ссылаться русским адресом не нужно, лучше не ставить.

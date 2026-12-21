@@ -12,7 +12,7 @@ import type { QA } from "./content/types";
 
 const DIR = path.join(process.cwd(), "content", "articles");
 
-export type ArticleCategory = "import" | "sourcing" | "economics";
+export type ArticleCategory = "import" | "sourcing" | "products" | "sales" | "economics";
 
 type LangMeta = { title: string; description: string; summary: string[]; faq: QA[] };
 

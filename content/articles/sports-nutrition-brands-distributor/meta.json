@@ -1,0 +1,65 @@
+{
+  "slug": "sports-nutrition-brands-distributor",
+  "category": "products",
+  "date": "2026-12-21",
+  "ru": {
+    "title": "Optimum Nutrition, Dymatize, BSN, Myprotein: спортпит для дистрибьютора",
+    "description": "Чем отличаются Optimum Nutrition, Dymatize, BSN и Myprotein: владельцы, флагманские линейки, роли в портфеле и что проверить дистрибьютору до первой закупки.",
+    "summary": [
+      "Optimum Nutrition (1986) и BSN (2001) принадлежат ирландской группе Glanbia, Dymatize (1994) — BellRing Brands, Myprotein (2004) — британской группе THG.",
+      "Флагманы: Gold Standard 100% Whey у ON, гидролизованный протеин ISO100 у Dymatize, SYNTHA-6 у BSN, линейка Impact у Myprotein.",
+      "Бренды пересекаются по протеину, креатину и аминокислотам; брать одну категорию у всех четырёх обычно не нужно.",
+      "В ЕАЭС статус продукта (специализированная продукция для спортсменов или БАД) влияет на регистрацию и допустимые количества, например для глютамина.",
+      "Предтренировочные комплексы проверяют по составу особенно тщательно: продукт, который продаётся в США, может не пройти регистрацию на вашем рынке."
+    ],
+    "faq": [
+      {
+        "q": "Optimum Nutrition и BSN — это одна компания?",
+        "a": "Оба бренда принадлежат ирландской группе Glanbia: Optimum Nutrition — с 2008 года, BSN — с 2011 года. При этом у них разные линейки и позиционирование."
+      },
+      {
+        "q": "Сколько белка в порции Gold Standard 100% Whey и ISO100?",
+        "a": "По данным производителей, в порции Gold Standard 100% Whey 24 г белка, в порции Dymatize ISO100 — 25 г. Размер порции у продуктов разный, поэтому для сравнения цен считайте стоимость грамма белка."
+      },
+      {
+        "q": "Myprotein — американский или европейский бренд?",
+        "a": "Британский: Myprotein основан в 2004 году, с 2011 года входит в группу THG, команда бренда работает в Манчестере."
+      },
+      {
+        "q": "С какой категории спортпита начинать дистрибьютору?",
+        "a": "Обычно с сывороточного протеина одного основного бренда в нескольких вкусах, затем добавляют креатин и аминокислоты. Гейнеры и предтренировочные комплексы вводят позже, когда понятен спрос и проверен состав."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "About Us (Optimum Nutrition)",
+      "url": "https://www.optimumnutrition.com/en-us/pages/about-us"
+    },
+    {
+      "title": "Gold Standard 100% Whey (Optimum Nutrition)",
+      "url": "https://www.optimumnutrition.com/en-us/products/gold-standard-100-whey-protein-powder"
+    },
+    {
+      "title": "ISO100 — страница продукта (Dymatize)",
+      "url": "https://dymatize.com/products/iso100-mint-chocolate-chip"
+    },
+    {
+      "title": "BSN — официальный сайт, линейки продуктов",
+      "url": "https://www.gobsn.com/"
+    },
+    {
+      "title": "About Us (Myprotein)",
+      "url": "https://www.myprotein.com/c/about-us/"
+    },
+    {
+      "title": "Единые санитарно-эпидемиологические и гигиенические требования, глава II, раздел 1, приложение 5 (Решение Комиссии Таможенного союза № 299, текст на сайте ЕЭК)",
+      "url": "https://eec.eaeunion.org/upload/files/depsanmer/P2_299/%D1%80%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB%201%20%D0%95%D0%A1%D0%A2.pdf"
+    }
+  ],
+  "related": [
+    "sports-nutrition-sgr-eaeu",
+    "wholesale-protein",
+    "landed-cost-supplements"
+  ]
+}

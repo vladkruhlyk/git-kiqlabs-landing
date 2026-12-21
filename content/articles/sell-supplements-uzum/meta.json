@@ -1,0 +1,78 @@
+{
+  "slug": "sell-supplements-uzum",
+  "category": "sales",
+  "date": "2026-12-21",
+  "ru": {
+    "title": "БАДы на Uzum Market: что нужно селлеру",
+    "description": "Как продавать БАДы на Uzum Market: регистрация продавца, сертификаты СЭС и соответствия, правила карточки, комиссия 18,5–19,5% и маркировка Asl Belgisi.",
+    "summary": [
+      "Продавать на Uzum Market могут юрлица, ИП и самозанятые, зарегистрированные в Узбекистане; после регистрации Uzum нужно добавить комиссионером на my.soliq.uz.",
+      "БАДы, витамины, спортпит, пре- и пробиотики размещаются только после проверки сертификата СЭС и сертификата соответствия — до 3 рабочих дней.",
+      "Комиссия в категории «Витамины и БАДы» по таблице Uzum — 18,5–19,5%, на протеин — 19%; логистический сбор — от 5 250 сумов за проданную единицу.",
+      "Название карточки пишут на узбекском и русском, медицинские утверждения вроде «лечит» или «одобрено врачами» запрещены.",
+      "Маркировка Asl Belgisi для БАДов пока добровольная; по данным Spot.uz, обязательной она станет с 1 января 2028 года."
+    ],
+    "faq": [
+      {
+        "q": "Можно ли продавать БАДы на Uzum без юрлица в Узбекистане?",
+        "a": "Продавцы из России, Китая, Казахстана и Кыргызстана могут работать через бондовый склад Uzum без открытия юрлица. Но для БАДов продукт всё равно должен быть допущен к обороту в Узбекистане, а документы на него Uzum проверяет до размещения."
+      },
+      {
+        "q": "Принимает ли Uzum сертификаты в PDF?",
+        "a": "Нет. Uzum принимает фото или скан сертификата в форматах png, jpg и jpeg, а также требует указать номер документа и дату окончания его действия."
+      },
+      {
+        "q": "Что будет, когда истечёт срок сертификата на БАД?",
+        "a": "Товар заблокируют до тех пор, пока продавец не загрузит новый документ. После загрузки товар снова проходит проверку, которая занимает до 3 рабочих дней."
+      },
+      {
+        "q": "Какую ставку НДС указывать для БАДа в карточке Uzum?",
+        "a": "Uzum предлагает два варианта: 0%, если товар не облагается НДС, и 12%, если облагается. Ставка попадает в чек и документы, ответственность за неё несёт продавец."
+      }
+    ]
+  },
+  "en": {
+    "title": "Selling Supplements on Uzum Market: What Sellers Need",
+    "description": "How to sell supplements on Uzum Market: seller registration, SES and conformity certificates, listing rules, 18.5–19.5% commission and Asl Belgisi marking.",
+    "summary": [
+      "Uzum Market accepts companies, sole proprietors and self-employed sellers registered in Uzbekistan; Uzum must then be added as a commission agent on my.soliq.uz.",
+      "Supplements, vitamins, sports nutrition, prebiotics and probiotics go live only after Uzum checks an SES certificate and a certificate of conformity, within 3 working days.",
+      "Uzum's commission table sets 18.5–19.5% for vitamins and supplements and 19% for protein; the logistics fee starts at UZS 5,250 per unit sold.",
+      "Listing names are required in Uzbek and Russian, and medical claims such as \"treats\" or \"doctor approved\" are banned.",
+      "Asl Belgisi marking is voluntary for supplements for now; Spot.uz reports it becomes mandatory on 1 January 2028."
+    ],
+    "faq": [
+      {
+        "q": "Can a foreign company sell supplements on Uzum without a local entity?",
+        "a": "Sellers from Russia, China, Kazakhstan and Kyrgyzstan can use Uzum's bonded warehouse scheme without opening an Uzbek entity. Supplements still have to be cleared for sale in Uzbekistan, and Uzum checks their documents before listing."
+      },
+      {
+        "q": "Does Uzum accept certificates as PDF files?",
+        "a": "No. Uzum accepts png, jpg or jpeg images or scans, together with the certificate number and expiry date."
+      },
+      {
+        "q": "What happens when a supplement certificate expires on Uzum?",
+        "a": "The product is blocked until the seller uploads a new document, which then goes through review again within up to 3 working days."
+      },
+      {
+        "q": "Which VAT rate should a supplement listing on Uzum show?",
+        "a": "Uzum offers 0% for VAT-exempt goods and 12% for taxable goods. The rate appears on receipts and payout documents, and the seller is responsible for choosing it correctly."
+      }
+    ]
+  },
+  "sources": [
+    { "title": "Продавайте по всему Узбекистану на Uzum Market — страница для продавцов и FAQ (Uzum Market)", "url": "https://seller.uzum.uz/" },
+    { "title": "Инструкция для продавцов Uzum Market, раздел 2. Требования к товарам и поставщикам", "url": "https://seller.uzum.uz/manual/2.seller-requirements/" },
+    { "title": "Инструкция для продавцов Uzum Market, раздел 3. Тарифы и вывод выручки", "url": "https://seller.uzum.uz/manual/3.tariffs/" },
+    { "title": "Инструкция для продавцов Uzum Market, раздел 5. Создание карточек товара", "url": "https://seller.uzum.uz/manual/5.product-creation/" },
+    { "title": "Инструкция для продавцов Uzum Market, раздел 7. Работа с товарами и блокировки", "url": "https://seller.uzum.uz/manual/7.work/" },
+    { "title": "Комиссионное вознаграждение Uzum Market по категориям (таблица из инструкции продавца)", "url": "https://docs.google.com/spreadsheets/d/1J9EQEJqZcF3eRS4nLLAjR0M8jcb0QabZGFpfIP_mpRU/edit?gid=360068501" },
+    { "title": "Старт проекта по добровольной маркировке биологически активных добавок — справочный центр Asl Belgisi (CRPT Turon)", "url": "https://help.crpt-turon.uz/hc/ru/articles/32977287170833" },
+    { "title": "Материал о CRPT Turon и сроках маркировки — Spot.uz, 08.07.2026", "url": "https://www.spot.uz/ru/2026/07/08/crpt-turon/" }
+  ],
+  "related": [
+    "asl-belgisi-uzbekistan",
+    "import-supplements-uzbekistan",
+    "sell-supplements-kaspi"
+  ]
+}

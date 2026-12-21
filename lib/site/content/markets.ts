@@ -16,15 +16,15 @@ type MarketDef = {
 };
 
 const DEFS: MarketDef[] = [
-  { code: "kz", slug: "kazakhstan", prep: "в Казахстане", regime: "eaeu", currency: { ru: "USD или тенге", en: "USD or KZT" }, articles: ["import-supplements-kazakhstan", "eaeu-sgr-supplements", "landed-cost-supplements"] },
-  { code: "uz", slug: "uzbekistan", prep: "в Узбекистане", regime: "eaeu-observer", currency: { ru: "USD или сумы", en: "USD or UZS" }, articles: ["import-supplements-uzbekistan", "supplier-documents-coa-gmp", "landed-cost-supplements"] },
-  { code: "tj", slug: "tajikistan", prep: "в Таджикистане", regime: "national", currency: { ru: "USD", en: "USD" }, articles: ["supplier-documents-coa-gmp", "choose-wholesale-supplier", "landed-cost-supplements"] },
-  { code: "kg", slug: "kyrgyzstan", prep: "в Кыргызстане", regime: "eaeu", currency: { ru: "USD", en: "USD" }, articles: ["eaeu-sgr-supplements", "supplier-documents-coa-gmp", "landed-cost-supplements"] },
-  { code: "az", slug: "azerbaijan", prep: "в Азербайджане", regime: "national", currency: { ru: "USD", en: "USD" }, articles: ["supplier-documents-coa-gmp", "choose-wholesale-supplier", "direct-contract-vs-trader"] },
-  { code: "ge", slug: "georgia", prep: "в Грузии", regime: "national", currency: { ru: "USD", en: "USD" }, articles: ["supplier-documents-coa-gmp", "choose-wholesale-supplier", "direct-contract-vs-trader"] },
-  { code: "am", slug: "armenia", prep: "в Армении", regime: "eaeu", currency: { ru: "USD", en: "USD" }, articles: ["eaeu-sgr-supplements", "supplier-documents-coa-gmp", "landed-cost-supplements"] },
-  { code: "mn", slug: "mongolia", prep: "в Монголии", regime: "national", currency: { ru: "USD", en: "USD" }, articles: ["supplier-documents-coa-gmp", "choose-wholesale-supplier", "direct-contract-vs-trader"] },
-  { code: "ae", slug: "uae", prep: "в ОАЭ", regime: "uae", currency: { ru: "USD", en: "USD" }, articles: ["supplement-registration-uae", "supplier-documents-coa-gmp", "choose-wholesale-supplier"] },
+  { code: "kz", slug: "kazakhstan", prep: "в Казахстане", regime: "eaeu", currency: { ru: "USD или тенге", en: "USD or KZT" }, articles: ["import-supplements-kazakhstan", "data-matrix-marking-kazakhstan", "sell-supplements-kaspi"] },
+  { code: "uz", slug: "uzbekistan", prep: "в Узбекистане", regime: "eaeu-observer", currency: { ru: "USD или сумы", en: "USD or UZS" }, articles: ["import-supplements-uzbekistan", "asl-belgisi-uzbekistan", "sell-supplements-uzum"] },
+  { code: "tj", slug: "tajikistan", prep: "в Таджикистане", regime: "national", currency: { ru: "USD", en: "USD" }, articles: ["import-supplements-tajikistan", "supplier-documents-coa-gmp", "landed-cost-supplements"] },
+  { code: "kg", slug: "kyrgyzstan", prep: "в Кыргызстане", regime: "eaeu", currency: { ru: "USD", en: "USD" }, articles: ["import-supplements-kyrgyzstan", "eaeu-sgr-supplements", "supplement-label-eaeu"] },
+  { code: "az", slug: "azerbaijan", prep: "в Азербайджане", regime: "national", currency: { ru: "USD", en: "USD" }, articles: ["supplement-registration-azerbaijan", "supplier-documents-coa-gmp", "choose-wholesale-supplier"] },
+  { code: "ge", slug: "georgia", prep: "в Грузии", regime: "national", currency: { ru: "USD", en: "USD" }, articles: ["import-supplements-georgia", "supplier-documents-coa-gmp", "choose-wholesale-supplier"] },
+  { code: "am", slug: "armenia", prep: "в Армении", regime: "eaeu", currency: { ru: "USD", en: "USD" }, articles: ["import-supplements-armenia", "eaeu-sgr-supplements", "supplement-label-eaeu"] },
+  { code: "mn", slug: "mongolia", prep: "в Монголии", regime: "national", currency: { ru: "USD", en: "USD" }, articles: ["import-supplements-mongolia", "supplier-documents-coa-gmp", "landed-cost-supplements"] },
+  { code: "ae", slug: "uae", prep: "в ОАЭ", regime: "uae", currency: { ru: "USD", en: "USD" }, articles: ["supplement-registration-uae", "sell-supplements-noon-amazon-uae", "supplier-documents-coa-gmp"] },
 ];
 
 const REGIME = {

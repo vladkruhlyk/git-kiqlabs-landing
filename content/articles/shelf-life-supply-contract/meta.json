@@ -1,0 +1,61 @@
+{
+  "slug": "shelf-life-supply-contract",
+  "category": "sourcing",
+  "date": "2026-12-21",
+  "ru": {
+    "title": "Остаточный срок годности: какой требовать в договоре поставки БАДов",
+    "description": "Как прописать остаточный срок годности в договоре поставки витаминов: проценты или месяцы, на какую дату считать, требования Дубая и Amazon, пробиотики и масла.",
+    "summary": [
+      "Остаточный срок лучше задавать двумя условиями: не менее X% общего срока и не менее Y месяцев до даты на упаковке.",
+      "В договоре нужно указать, на какую дату считается остаток: отгрузки, поставки по Incoterms или поступления на склад покупателя.",
+      "Дубайский муниципалитет требует на момент ввоза не меньше 50% срока годности и не меньше шести месяцев.",
+      "FDA не требует указывать срок годности на этикетке БАДа, поэтому дату изготовления для расчёта процентов и для этикетки в ЕАЭС нужно запрашивать у поставщика.",
+      "Для пробиотиков важно, чтобы количество КОЕ было гарантировано на конец срока годности, а не на дату производства."
+    ],
+    "faq": [
+      {
+        "q": "Есть ли общая норма остаточного срока годности для импорта БАДов?",
+        "a": "Единой нормы для всех стран нет. Отдельные регуляторы устанавливают свои требования: например, Дубайский муниципалитет требует на момент ввоза не меньше 50% срока и не меньше шести месяцев. Для своей страны уточните требования у регулятора или таможенного брокера."
+      },
+      {
+        "q": "Как посчитать остаточный срок годности в процентах?",
+        "a": "Разделите время от даты поставки до даты окончания срока годности на общий срок годности (от даты изготовления до даты окончания) и умножьте на 100. Для расчёта нужна дата изготовления партии, которую стоит запрашивать у поставщика."
+      },
+      {
+        "q": "Что такое дата Best by на американских витаминах?",
+        "a": "Это дата, до которой производитель рекомендует употребить продукт ради наилучшего качества. NOW Foods, например, прямо указывает, что её дата Best if Used By не является сроком окончания годности. В договоре стоит прямо написать, от какой даты на упаковке считается остаток."
+      },
+      {
+        "q": "Что делать, если партия пришла с меньшим остаточным сроком, чем в договоре?",
+        "a": "Зафиксировать даты на упаковке в акте приёмки и в срок, установленный договором, направить поставщику претензию. Обычно договор даёт покупателю выбор: отказаться от партии, потребовать замены или принять товар со скидкой."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "Guidelines for Consumer Products Import and Re-export, V.2 — Dubai Municipality",
+      "url": "https://dmpmedia.dm.gov.ae/uploads/2025/05/DM-HSD-GU100-CPIE2_Guidelines-for-Consumer-Products-Import-and-Re-export-V.2.pdf"
+    },
+    {
+      "title": "Expiration dates on FBA products — Amazon Seller Central (США)",
+      "url": "https://sellercentral.amazon.com/help/hub/reference/external/201003420"
+    },
+    {
+      "title": "Dietary Supplement Labeling Guide: Chapter I. General Dietary Supplement Labeling — U.S. Food and Drug Administration (FDA)",
+      "url": "https://www.fda.gov/food/dietary-supplements-guidance-documents-regulatory-information/dietary-supplement-labeling-guide-chapter-i-general-dietary-supplement-labeling"
+    },
+    {
+      "title": "ТР ТС 022/2011 «Пищевая продукция в части ее маркировки» — Евразийская экономическая комиссия",
+      "url": "https://eec.eaeunion.org/comission/department/deptexreg/tr/PischevkaMarkirovka.php"
+    },
+    {
+      "title": "Decoding a probiotic product label — International Scientific Association for Probiotics and Prebiotics (ISAPP)",
+      "url": "https://isappscience.org/decoding-a-probiotic-product-label/"
+    },
+    {
+      "title": "\"Best if Used By\" Date FAQs — NOW Foods",
+      "url": "https://www.nowfoods.com/healthy-living/articles/best-if-used-date-faqs"
+    }
+  ],
+  "related": ["supplement-supply-contract", "wholesale-probiotics", "choose-wholesale-supplier"]
+}

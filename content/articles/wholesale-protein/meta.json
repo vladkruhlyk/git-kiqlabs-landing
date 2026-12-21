@@ -1,0 +1,61 @@
+{
+  "slug": "wholesale-protein",
+  "category": "products",
+  "date": "2026-12-21",
+  "ru": {
+    "title": "Протеин оптом: как выбрать бренд и формат для продаж",
+    "description": "Как закупать протеин оптом: концентрат, изолят, гидролизат, казеин и растительный, чтение этикетки, фасовки, вкусы, хранение и влияние веса на себестоимость.",
+    "summary": [
+      "По определению ADPI изолят сывороточного белка содержит не менее 90% белка в сухом веществе, концентрат — не менее 25%.",
+      "В готовом продукте доля белка ниже, чем в сырье: например, 24 г белка в порции 30,4 г у Gold Standard 100% Whey (около 79%).",
+      "Сравнивать протеины стоит по цене за килограмм белка: цена единицы делится на вес нетто, умноженный на долю белка в порции.",
+      "На старте достаточно 2–3 базовых вкусов: каждый вкус — отдельная SKU со своим запасом и сроком годности.",
+      "Протеин тяжёлый относительно цены, поэтому доставку в себестоимость нужно закладывать по каждой SKU отдельно."
+    ],
+    "faq": [
+      {
+        "q": "Что выгоднее закупать для магазина: изолят или концентрат?",
+        "a": "Зависит от канала и ценового сегмента. Изолят дороже за банку, но в пересчёте на килограмм белка разница может быть небольшой, поэтому сравнивайте продукты по цене белка и держите в ассортименте оба уровня, если позволяет бюджет."
+      },
+      {
+        "q": "Почему банка протеина приходит неполной?",
+        "a": "Порошок оседает при перевозке. На этикетках крупных брендов прямо указано, что продукт продаётся по весу, а не по объёму, поэтому неполная банка при правильном весе нетто не является браком."
+      },
+      {
+        "q": "Что означает знак Informed Choice на банке протеина?",
+        "a": "Это программа регулярного тестирования продукции на вещества, запрещённые в спорте. Отметка относится к конкретным продуктам, поэтому проверяйте её по каждой закупаемой SKU."
+      },
+      {
+        "q": "Чем гидролизат отличается от обычного изолята?",
+        "a": "В гидролизате часть пептидных связей белка расщеплена химически или ферментами. По определению ADPI степень гидролиза должна быть измеримо выше, чем у исходного сырья, и подтверждена анализом."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "Whey Protein Concentrate — American Dairy Products Institute (ADPI)",
+      "url": "https://www.adpi.org/whey/whey-protein-concentrate/"
+    },
+    {
+      "title": "Whey Protein Isolate — American Dairy Products Institute (ADPI)",
+      "url": "https://www.adpi.org/whey/whey-protein-isolate/"
+    },
+    {
+      "title": "Whey Protein Hydrolysates Definition, version 3.0 — American Dairy Products Institute (ADPI)",
+      "url": "https://adpi.org/ingredient-resources/whey-protein-hydrolysates-definition/"
+    },
+    {
+      "title": "Optimum Nutrition Gold Standard 100% Whey Double Rich Chocolate — NIH Dietary Supplement Label Database",
+      "url": "https://dsld.od.nih.gov/label/332030"
+    },
+    {
+      "title": "Dymatize ISO100 Hydrolyzed Gourmet Vanilla — NIH Dietary Supplement Label Database",
+      "url": "https://dsld.od.nih.gov/label/328767"
+    },
+    {
+      "title": "BSN Syntha-6 Isolate Vanilla Ice Cream — NIH Dietary Supplement Label Database",
+      "url": "https://dsld.od.nih.gov/label/335893"
+    }
+  ],
+  "related": ["sports-nutrition-sgr-eaeu", "sports-nutrition-brands-distributor", "landed-cost-supplements"]
+}

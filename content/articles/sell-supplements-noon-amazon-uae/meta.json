@@ -1,0 +1,102 @@
+{
+  "slug": "sell-supplements-noon-amazon-uae",
+  "category": "sales",
+  "date": "2026-12-21",
+  "ru": {
+    "title": "Продажа добавок на Noon и Amazon.ae: требования для селлера",
+    "description": "Как продавать БАДы на Noon и Amazon.ae: регистрация продукта в ОАЭ, кто импортёр, документы продавца, одобрение категории, комиссии 8–15%, FBN и FBA.",
+    "summary": [
+      "В Дубае нельзя ввозить, рекламировать и продавать health supplement без регистрации в системе Montaji Дубайского муниципалитета — это условие и для продаж через маркетплейсы.",
+      "Маркетплейс не выступает импортёром: ввоз оформляет компания с лицензией в ОАЭ, а на склад площадки товар приходит растаможенным.",
+      "Для регистрации на Noon местному продавцу нужны торговая лицензия со сроком действия не меньше 15 дней, удостоверение личности и корпоративный счёт; сертификат НДС — если компания зарегистрирована по НДС.",
+      "На Amazon.ae категория Dietary Supplements входит в список ограниченных и требует одобрения через Seller Central.",
+      "Комиссия Noon (Health → Nutrition) и Amazon.ae (Health & Personal Care) — 8% при цене до 50 AED и 15% выше, минимум 1 AED, НДС сверху."
+    ],
+    "faq": [
+      {
+        "q": "Может ли иностранная компания продавать БАДы на Noon без лицензии в ОАЭ?",
+        "a": "Noon регистрирует международных продавцов с торговой лицензией из другой страны. Но добавку в Дубае нужно зарегистрировать в Montaji, а заявителем и импортёром может быть только компания с лицензией в Дубае или ОАЭ, поэтому без местного партнёра такая схема не работает."
+      },
+      {
+        "q": "Нужна ли регистрация в Montaji, если товар продаётся только онлайн?",
+        "a": "Да. Требования Дубайского муниципалитета запрещают продавать и распространять в Дубае незарегистрированные health supplements независимо от канала продаж, а рекламу, включая соцсети, нужно согласовывать через Montaji."
+      },
+      {
+        "q": "Можно ли писать в карточке добавки, что она помогает при болезни?",
+        "a": "Нет. Правила Дубая запрещают заявлять, что добавка лечит или предотвращает болезнь, а Noon дополнительно блокирует запрещённые MOHAP наименования и термины в тексте и на изображениях."
+      },
+      {
+        "q": "Сколько стоит хранение добавок на складе Noon?",
+        "a": "По тарифам FBN в ОАЭ с 1 октября 2026 года хранение стоит 1,75 AED за кубический фут в месяц без НДС. За неликвидный и долго лежащий товар начисляются отдельные сборы."
+      }
+    ]
+  },
+  "en": {
+    "title": "Selling Supplements on Noon and Amazon.ae: Seller Requirements",
+    "description": "How to sell supplements on Noon and Amazon.ae: UAE product registration, who imports, seller documents, category approval, 8–15% fees, FBN and FBA basics.",
+    "summary": [
+      "In Dubai no health supplement may be imported, advertised or sold unless it is registered in Dubai Municipality's Montaji system, and that applies to marketplace sales too.",
+      "Marketplaces are not importers: a UAE-licensed company imports the goods, which reach the platform's warehouse already cleared.",
+      "Local Noon sellers need a trade licence with at least 15 days of validity, ID and a corporate bank account; a VAT certificate only if the company is VAT-registered.",
+      "Dietary Supplements is a restricted category on Amazon.ae and needs approval through Seller Central.",
+      "Noon (Health → Nutrition) and Amazon.ae (Health & Personal Care) both charge 8% up to AED 50 and 15% above, with an AED 1 minimum, plus VAT."
+    ],
+    "faq": [
+      {
+        "q": "Can a foreign company sell supplements on Noon without a UAE licence?",
+        "a": "Noon registers international sellers with a foreign trade licence. But the supplement must be registered in Montaji to be sold in Dubai, and only a company licensed in Dubai or the UAE can apply and import, so a local partner is still needed."
+      },
+      {
+        "q": "Is Montaji registration needed if the product is only sold online?",
+        "a": "Yes. Dubai Municipality's guidelines ban the sale and distribution of unregistered health supplements in Dubai regardless of channel, and advertising, including social media, needs pre-approval through Montaji."
+      },
+      {
+        "q": "Can a supplement listing say it helps with a disease?",
+        "a": "No. Dubai's rules prohibit claims that a supplement treats or prevents disease, and Noon also blocks MOHAP-banned names and terms in listing text and images."
+      },
+      {
+        "q": "How much does Noon charge to store supplements?",
+        "a": "Under Noon's UAE FBN fees, storage from 1 October 2026 costs AED 1.75 per cubic foot per month, excluding VAT. Non-saleable and long-stored stock incurs separate fees."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "Technical Guidelines for Health Supplements, DM-HSD-GU29-TGHS2, v2.0, May 2024 (Dubai Municipality)",
+      "url": "https://dmpmedia.dm.gov.ae/uploads/2024/07/DM-HSD-GU29-TGHS2_Technical-Guidelines-for-Health-Supplements_V2.pdf"
+    },
+    {
+      "title": "Issuance of Marketing Authorisation for a Healthcare Product (Emirates Drug Establishment)",
+      "url": "https://www.ede.gov.ae/en/w/issuance-of-marketing-authorization-for-a-healthcare-product"
+    },
+    {
+      "title": "Documents required to sell on noon (noon Seller Help Center)",
+      "url": "https://helpcenter.noon.partners/en/category/onboarding-and-registration/documents-required-to-sell-on-noon"
+    },
+    {
+      "title": "Guidelines for prohibited items and keywords (noon Seller Help Center)",
+      "url": "https://helpcenter.noon.partners/en/category/product-listing/guidelines-for-prohibited-items-and-keywords"
+    },
+    {
+      "title": "Fulfilled by noon (FBN) fees in UAE (noon Seller Help Center)",
+      "url": "https://helpcenter.noon.partners/en/category/fulfilled-by-noon-fbn/fulfilled-by-noon-fbn-fees-in-uae"
+    },
+    {
+      "title": "How and What to Sell on Amazon in UAE (Amazon.ae)",
+      "url": "https://sell.amazon.ae/sell"
+    },
+    {
+      "title": "Selling fees and pricing (Amazon.ae)",
+      "url": "https://sell.amazon.ae/pricing"
+    },
+    {
+      "title": "United Arab Emirates — Corporate — Other taxes (PwC Worldwide Tax Summaries)",
+      "url": "https://taxsummaries.pwc.com/united-arab-emirates/corporate/other-taxes"
+    }
+  ],
+  "related": [
+    "supplement-registration-uae",
+    "landed-cost-supplements",
+    "sell-supplements-kaspi"
+  ]
+}

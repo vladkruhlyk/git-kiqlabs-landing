@@ -84,7 +84,7 @@ export const INSIGHTS_INDEX = {
     kicker: "Статьи",
     title: "Статьи для закупщиков",
     lead: "Как ввезти и зарегистрировать БАДы, как выбрать поставщика и посчитать себестоимость импорта — коротко и по делу.",
-    categories: { import: "Ввоз и регистрация", sourcing: "Выбор поставщика", economics: "Экономика импорта" },
+    categories: { import: "Ввоз и регистрация", sourcing: "Выбор поставщика", products: "Продукты и бренды", sales: "Продажи и маркетплейсы", economics: "Экономика импорта" },
     ruOnly: "",
   },
   en: {
@@ -94,7 +94,7 @@ export const INSIGHTS_INDEX = {
     kicker: "Insights",
     title: "Insights for buyers",
     lead: "How to import and register supplements, choose a supplier and calculate landed cost.",
-    categories: { import: "Import & registration", sourcing: "Sourcing", economics: "Import economics" },
+    categories: { import: "Import & registration", sourcing: "Sourcing", products: "Products & brands", sales: "Sales & marketplaces", economics: "Import economics" },
     ruOnly: "In Russian",
   },
 };

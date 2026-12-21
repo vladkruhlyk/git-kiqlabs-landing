@@ -1,0 +1,102 @@
+{
+  "slug": "sell-supplements-kaspi",
+  "category": "sales",
+  "date": "2026-12-21",
+  "ru": {
+    "title": "Как продавать БАДы на Kaspi: требования к продавцу и карточке",
+    "description": "Продажа БАДов на Kaspi Магазине: условия подключения, документы для категории «Витамины и БАДы», модерация карточек, комиссия 10,9% и маркировка Data Matrix.",
+    "summary": [
+      "Продавать на Kaspi Магазине может организация, подключённая к Kaspi Pay и принимающая через него оплату не меньше 20 дней за последние 2 месяца.",
+      "«Витамины и БАДы» — ограниченная категория: нужны договор поставки, накладная, документы об оплате, а также СГР и документ о соответствии, если их требует закон.",
+      "По тарифам Kaspi на 2026 год комиссия за витамины, БАДы и спортивное питание — 10,9% без НДС (12,5% с НДС) и берётся только за успешную продажу.",
+      "Новые карточки модераторы проверяют до 3 рабочих дней; описание, если заполнено, должно быть от 100 до 7 000 символов и без ошибок.",
+      "БАДы, произведённые с 1 сентября 2026 года, продаются только с кодом Data Matrix, а с 1 марта 2027 года в Казахстане запускается их обязательная прослеживаемость."
+    ],
+    "faq": [
+      {
+        "q": "Можно ли продавать БАДы на Kaspi как ИП?",
+        "a": "В условиях подключения Kaspi не разделяет ИП и ТОО: требования одинаковые — подключение к Kaspi Pay, оплаты через него не меньше 20 дней за 2 месяца и торговля товарами. Для категории «Витамины и БАДы» дополнительно нужно разрешение Kaspi."
+      },
+      {
+        "q": "Нужно ли СГР, чтобы выставить БАД на Kaspi?",
+        "a": "Да. Kaspi требует свидетельство о госрегистрации, если его требует законодательство, а БАДы по ТР ТС 021/2011 подлежат обязательной государственной регистрации. Без СГР разрешение на категорию не получить."
+      },
+      {
+        "q": "Можно ли продавать на Kaspi БАДы без кода Data Matrix?",
+        "a": "Только если продукт произведён до 1 сентября 2026 года: такие остатки можно продавать до конца срока годности. Продукция, произведённая после этой даты, должна иметь код маркировки."
+      },
+      {
+        "q": "Входит ли доставка в комиссию Kaspi?",
+        "a": "Комиссия Магазина зависит от категории и указана в таблице тарифов. Доставка, реклама и участие в акциях оплачиваются по отдельным условиям, поэтому их нужно закладывать в цену дополнительно."
+      }
+    ]
+  },
+  "en": {
+    "title": "How to Sell Supplements on Kaspi.kz: Seller and Listing Requirements",
+    "description": "Selling supplements on Kaspi.kz: seller eligibility, documents for the restricted supplements category, listing moderation, 10.9% commission, Data Matrix.",
+    "summary": [
+      "Kaspi.kz accepts sellers connected to Kaspi Pay that have received payments through it on at least 20 days in the last 2 months.",
+      "Vitamins and supplements are a restricted category: Kaspi asks for a supply contract, delivery note, proof of payment, plus the state registration certificate and conformity documents where the law requires them.",
+      "Kaspi's 2026 tariff table sets the commission for vitamins, supplements and sports nutrition at 10.9% excl. VAT (12.5% incl. VAT), charged only on completed sales.",
+      "New listings are reviewed within 3 working days; an optional description must run 100 to 7,000 characters and be accurate.",
+      "Supplements manufactured from 1 September 2026 must carry a Data Matrix code, and full traceability starts in Kazakhstan on 1 March 2027."
+    ],
+    "faq": [
+      {
+        "q": "Can a foreign company sell supplements on Kaspi.kz directly?",
+        "a": "Kaspi's conditions require a Kaspi Pay account with recent payment history, which in practice means a business operating in Kazakhstan. Foreign brands usually reach Kaspi through a local importer or distributor that sells there."
+      },
+      {
+        "q": "Is a state registration certificate required to list a supplement on Kaspi?",
+        "a": "Yes. Kaspi asks for it where legislation requires it, and dietary supplements must be registered under EAEU Technical Regulation TR CU 021/2011. Without it the category application will not be approved."
+      },
+      {
+        "q": "Can I sell supplements without a Data Matrix code on Kaspi?",
+        "a": "Only stock manufactured before 1 September 2026, which may be sold until it expires. Anything manufactured after that date must carry a marking code."
+      },
+      {
+        "q": "Does Kaspi's commission include delivery?",
+        "a": "No. The store commission depends on the product category and is listed in Kaspi's tariff table; delivery, advertising and promotions are charged under separate terms."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "Условия подключения к Магазину на Kaspi.kz — Kaspi Гид для партнёров",
+      "url": "https://guide.kaspi.kz/partner/ru/shop/conditions/q1338"
+    },
+    {
+      "title": "Категории, для продажи в которых нужно разрешение, и документы — Kaspi Гид для партнёров",
+      "url": "https://guide.kaspi.kz/partner/ru/shop/goods/limit/q2224"
+    },
+    {
+      "title": "Комиссия за продажи в Магазине на Kaspi.kz — Kaspi Гид для партнёров",
+      "url": "https://guide.kaspi.kz/partner/ru/shop/conditions/q1344"
+    },
+    {
+      "title": "Тарифы Магазина на Kaspi.kz, 2026 (PDF) — Kaspi.kz",
+      "url": "https://guide.kaspi.kz/cdn/content/pay/product/documents/Magazin/Tarify_Magazina_na_Kaspi_kz_2026.pdf"
+    },
+    {
+      "title": "Проверка карточек товара модераторами — Kaspi Гид для партнёров",
+      "url": "https://guide.kaspi.kz/partner/ru/shop/goods/general/q2230"
+    },
+    {
+      "title": "Статус «Официальный продавец» — Kaspi Гид для партнёров",
+      "url": "https://guide.kaspi.kz/partner/ru/shop/office/official_seller/q5193"
+    },
+    {
+      "title": "В Казахстане с 1 сентября 2026 года вводится обязательная цифровая маркировка БАД — Министерство здравоохранения РК",
+      "url": "https://www.gov.kz/memleket/entities/dsm/press/news/details/1278863?lang=ru"
+    },
+    {
+      "title": "Выдача свидетельства о государственной регистрации продукции — карточка госуслуги, gov.kz",
+      "url": "https://www.gov.kz/services/4579?lang=ru"
+    }
+  ],
+  "related": [
+    "data-matrix-marking-kazakhstan",
+    "eaeu-sgr-supplements",
+    "sell-supplements-uzum"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "slug": "incoterms-supplement-import",
+  "category": "sourcing",
+  "date": "2026-12-21",
+  "ru": {
+    "title": "Incoterms для импорта витаминов: EXW, FCA, CIP, DAP на примерах",
+    "description": "Как работают EXW, FCA, CIP и DAP по Incoterms 2020 при поставке витаминов из США и ЕС в Алматы, Ташкент и Дубай и как базис влияет на таможенную стоимость.",
+    "summary": [
+      "На FCA продавец проходит экспортное оформление в США или ЕС и передаёт груз перевозчику покупателя; на EXW экспорт ложится на покупателя.",
+      "На CIP продавец оплачивает доставку и страховку до места назначения, но риск переходит к покупателю при передаче груза первому перевозчику.",
+      "По Incoterms 2020 страховка на CIP должна соответствовать Institute Cargo Clauses (A) и покрывать не меньше 110% цены по договору.",
+      "На DAP продавец несёт риск до прибытия в названное место, а импортное оформление, пошлины и НДС остаются на покупателе.",
+      "В ЕАЭС к цене сделки добавляют фрахт и страховку до места прибытия на территорию союза, в Дубае пошлина 5% считается от CIF-стоимости."
+    ],
+    "faq": [
+      {
+        "q": "Чем FCA отличается от FOB при авиадоставке витаминов?",
+        "a": "FOB предназначен только для морского и внутреннего водного транспорта, при авиа- и контейнерной перевозке его использовать не рекомендуется. Для авиадоставки подходит FCA: товар считается поставленным при передаче перевозчику покупателя в названном месте."
+      },
+      {
+        "q": "Кто платит НДС и пошлину при поставке на условиях DAP?",
+        "a": "Покупатель. На DAP продавец доставляет товар в названное место, но импортное таможенное оформление, пошлины и налоги остаются на покупателе. Если их должен оплатить продавец, нужен DDP."
+      },
+      {
+        "q": "Что выгоднее импортёру из Казахстана: FCA или CIP?",
+        "a": "Универсального ответа нет. FCA выгоднее, если у вас есть экспедитор с хорошими тарифами из США или ЕС; CIP удобнее, если своей логистики нет. Сравнивайте варианты по полной себестоимости товара на вашем складе."
+      },
+      {
+        "q": "Можно ли указать в договоре просто «Incoterms» без года?",
+        "a": "Не стоит. Редакции 2010 и 2020 годов различаются, в том числе по требованиям к страховке на CIP. Указывайте правило, точное место и редакцию, например «FCA, склад продавца, Чикаго, Incoterms 2020»."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "Incoterms® 2020 — International Chamber of Commerce (ICC)",
+      "url": "https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/"
+    },
+    {
+      "title": "Know Your Incoterms — International Trade Administration (U.S. Department of Commerce)",
+      "url": "https://www.trade.gov/know-your-incoterms"
+    },
+    {
+      "title": "Таможенный кодекс ЕАЭС, статья 40 «Метод по стоимости сделки с ввозимыми товарами» — КонсультантПлюс",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_380602/66248a91f91265e74f977a3bb45a5ec7cabbc456/"
+    },
+    {
+      "title": "Customs duty and tariff — The Official Platform of the UAE Government (u.ae)",
+      "url": "https://u.ae/en/information-and-services/finance-and-investment/taxation/clearing-the-customs-and-paying-customs-duty"
+    },
+    {
+      "title": "Guidelines for Consumer Products Import and Re-export, V.2 — Dubai Municipality",
+      "url": "https://dmpmedia.dm.gov.ae/uploads/2025/05/DM-HSD-GU100-CPIE2_Guidelines-for-Consumer-Products-Import-and-Re-export-V.2.pdf"
+    }
+  ],
+  "related": ["landed-cost-supplements", "choose-wholesale-supplier", "supplement-supply-contract"]
+}

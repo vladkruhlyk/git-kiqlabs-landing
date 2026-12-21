@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ProductCluster } from "@/components/b2b/ui/bottles";
 import { buttonClass } from "@/components/b2b/ui/button";
 import { Container, Section } from "@/components/b2b/ui/chrome";
@@ -31,49 +31,35 @@ export function HomePage({ lang }: { lang: Lang }) {
     <main>
       <JsonLd data={[organizationLd(lang), websiteLd(lang)]} />
 
-      {/* ─── Первый экран: градиентная панель, по центру заголовок, внизу карточка с банками ─── */}
-      <section className="px-3 pt-3 sm:px-4 sm:pt-4">
-        <div className="site-hero-gradient overflow-hidden rounded-[32px]">
-          <Container className="pt-14 text-center lg:pt-20">
-            <p className="site-eyebrow text-[var(--color-paper)]/80">{t.kicker}</p>
-            <h1 className="b2b-display mx-auto mt-5 max-w-[920px] text-balance text-[var(--color-paper)] lg:text-[64px] lg:leading-[1.08]">
-              {t.title}
-            </h1>
-            <p className="mx-auto mt-6 max-w-[680px] text-[18px] leading-[1.5] text-[var(--color-paper)]/90 lg:text-[20px]">{t.lead}</p>
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link href={`${href(lang, "/contacts")}#form`} className={buttonClass({ variant: "light", size: "lg" })}>
-                {t.ctaPrimary}
-              </Link>
-              <Link href={href(lang, "/about")} className={buttonClass({ variant: "ghost", size: "lg" })}>
-                {t.ctaSecondary}
-              </Link>
-            </div>
-          </Container>
-
-          <Container className="mt-12 pb-6 lg:mt-16 lg:pb-10">
-            <div className="grid items-center gap-8 rounded-[28px] bg-[var(--color-paper)] p-6 b2b-shadow-product sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:p-12">
-              <div className="text-left">
-                <Eyebrow>{lang === "en" ? "Portfolio" : "Портфель"}</Eyebrow>
-                <h2 className="mt-3 text-[30px] font-bold leading-[1.2] text-balance lg:text-[38px]">{t.brandsTitle}</h2>
-                <p className="mt-4 text-[17px] leading-[1.5] text-[var(--color-slate-gray)]">{t.brandsLead}</p>
-                <ul className="mt-6 space-y-3">
-                  {t.stats.map((s) => (
-                    <li key={s.label} className="flex items-center gap-3 text-[16px]">
-                      <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[var(--color-badge-fill)] text-[var(--color-signal-blue)]">
-                        <Check aria-hidden className="size-3.5" strokeWidth={3} />
-                      </span>
-                      <span>
-                        <b className="font-bold">{s.value}</b> <span className="text-[var(--color-slate-gray)]">{s.label}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="site-soft-gradient rounded-[22px] px-4 pt-8 sm:px-10">
-                <ProductCluster
-                  eager
-                  ids={["solgar-coq10", "vitamin-d3", "solgar-vitamin-d3", "now-magnesium-citrate", "triple-zinc", "solgar-vitamin-c", "now-vitamin-d3"]}
-                />
+      {/* ─── Первый экран: сцена с банками под плавающей шапкой, волной переходит
+          в тёмную полосу — слева заголовок, справа текст и кнопки ─── */}
+      <section className="-mt-[68px] px-3 sm:px-4">
+        <div className="overflow-hidden rounded-[32px] bg-[var(--color-ink-navy)]">
+          <div className="site-hero-gradient relative pt-24 lg:pt-28">
+            <Container className="pb-12 lg:pb-20">
+              <ProductCluster
+                eager
+                className="mx-auto w-full max-w-[720px]"
+                ids={["solgar-coq10", "vitamin-d3", "solgar-vitamin-d3", "now-magnesium-citrate", "triple-zinc", "solgar-vitamin-c", "now-vitamin-d3"]}
+              />
+            </Container>
+            {/* «Холмы»: два слоя волны уводят сцену в тёмную полосу */}
+            <svg aria-hidden viewBox="0 0 1440 140" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-[70px] w-full lg:h-[110px]">
+              <path d="M0 70 C 240 10, 480 110, 760 60 S 1200 10, 1440 70 V140 H0 Z" fill="#0b3558" fillOpacity="0.35" />
+              <path d="M0 100 C 300 50, 560 130, 860 90 S 1260 50, 1440 95 V140 H0 Z" fill="#0b3558" />
+            </svg>
+          </div>
+          <Container className="grid gap-8 pb-12 pt-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end lg:gap-14 lg:pb-16">
+            <h1 className="b2b-display text-balance text-[var(--color-paper)] lg:text-[54px] lg:leading-[1.08]">{t.title}</h1>
+            <div>
+              <p className="text-[18px] leading-[1.5] text-[var(--color-paper)]/85 lg:text-[20px]">{t.lead}</p>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Link href={`${href(lang, "/contacts")}#form`} className={buttonClass({ variant: "light", size: "lg", className: "whitespace-nowrap" })}>
+                  {t.ctaPrimary} <ArrowRight aria-hidden className="size-4" />
+                </Link>
+                <Link href={href(lang, "/about")} className={buttonClass({ variant: "primary", size: "lg", className: "whitespace-nowrap" })}>
+                  {t.ctaSecondary} <ArrowRight aria-hidden className="size-4" />
+                </Link>
               </div>
             </div>
           </Container>

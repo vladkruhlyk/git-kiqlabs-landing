@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { BRANDS, type Brand } from "@/lib/b2b/constants";
+import { LOGO_NAME } from "./brand-logos";
 import type { Lang } from "./config";
 
 type L = { ru: string; en: string };
@@ -20,20 +21,6 @@ type BrandFile = {
   categories: { ru: string[]; en: string[] };
   description: L;
   sources: { title: string; url: string }[];
-};
-
-/** Слаг страницы → имя в ленте логотипов. */
-const LOGO_NAME: Record<string, string> = {
-  "now-foods": "NOW Foods",
-  solgar: "Solgar",
-  "optimum-nutrition": "Optimum Nutrition",
-  "life-extension": "Life Extension",
-  "pure-encapsulations": "Pure Encapsulations",
-  swanson: "Swanson",
-  bsn: "BSN",
-  dymatize: "Dymatize",
-  myprotein: "MyProtein",
-  ostrovit: "OstroVit",
 };
 
 export const BRAND_SLUGS = Object.keys(LOGO_NAME);

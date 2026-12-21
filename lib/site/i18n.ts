@@ -2,7 +2,8 @@ import type { Lang } from "./config";
 import type { IconName } from "./content/types";
 
 export type NavLink = { label: string; path: string; desc?: string; icon?: IconName };
-export type NavItem = NavLink & { children?: NavLink[] };
+/** mega — широкая панель меню: «brands» (логотипы) или «markets» (страны с флагами). */
+export type NavItem = NavLink & { children?: NavLink[]; mega?: "brands" | "markets" };
 
 const RU = {
   nav: [
@@ -25,8 +26,8 @@ const RU = {
         { label: "Интернет-магазинам и селлерам", path: "/clients/marketplaces", desc: "Kaspi, Uzum, Noon, Amazon", icon: "cart" },
       ],
     },
-    { label: "Бренды", path: "/brands" },
-    { label: "Рынки", path: "/markets" },
+    { label: "Бренды", path: "/brands", mega: "brands" },
+    { label: "Рынки", path: "/markets", mega: "markets" },
     { label: "Статьи", path: "/insights" },
     { label: "Контакты", path: "/contacts" },
   ] as NavItem[],
@@ -89,8 +90,8 @@ const EN: SiteUI = {
         { label: "Online stores & sellers", path: "/clients/marketplaces", desc: "Kaspi, Uzum, Noon, Amazon", icon: "cart" },
       ],
     },
-    { label: "Brands", path: "/brands" },
-    { label: "Markets", path: "/markets" },
+    { label: "Brands", path: "/brands", mega: "brands" },
+    { label: "Markets", path: "/markets", mega: "markets" },
     { label: "Insights", path: "/insights" },
     { label: "Contacts", path: "/contacts" },
   ],

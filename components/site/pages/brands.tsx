@@ -7,7 +7,8 @@ import { BRANDS_INDEX } from "@/lib/site/content/pages";
 import { pageMetadata } from "@/lib/site/seo";
 import { itemListLd } from "@/lib/site/schema";
 import { CtaBand, PageHero, PointsGrid, PrimaryCta, RowHeader } from "../blocks";
-import { BrandLogo, BrandsGrid } from "../cards";
+import { BrandLogo } from "../brand-logo";
+import { BrandsGrid } from "../cards";
 import { JsonLd } from "../json-ld";
 
 export function brandsMetadata(lang: Lang) {
